@@ -8,8 +8,12 @@ The aim of this project is to produce a chromosome-level genome assembly of the 
 Primary Question: Which genes and gene expression patterns allow N. japonicum to survive environmental heat stress? 
 
 Extra Analysis: 
-* How does the chloroplast genome affect this ability to tolerate heat?
-* How does the presence of duplicated genes contribute to the evolutionary adaptation of this species? 
+* How can Hi-C data be used to organize the draft assembly into chromosome-level pseudomolecules?
+* What unique genetic features does the chloroplast genome contain, and how do they respond to heat stress?
+
+---
+
+## 2. Project Overview
 
 ## Overview of the Project
 
@@ -22,7 +26,7 @@ Extra Analysis:
 
 ## 2. Project Workflow Overview
 
-The table below outlines the core pipeline and specific tools used for the analysis. The first step will be preprocessing where Illumina sequences will first go through a quality control with FastQC and then further preprocessed with Trimmomatic which trims unwanted the sequence to improve quality. A second quality check with FastQC will be performed after trimming to verify the sequences are ready for assembly. The initial assembly will be produced using the Nanopore reads with either Flye or Canu. Flye is faster but will require more computational power compared to canu. If there is time, both can be used and contiguity of the results can be compared. The sequence will then be polished using Illumina short reads with Pilon software. The next step is to assess the quality of the assembly with BUSCO and QUAST before continuing with annotation. Both BRAKER2 and eggNOG-mapper will be used for structural and functional annotation. Finally, differential expression analysis will be performed by mapping RNA-seq reads to the newly polished assembly using STAR because this is a eukaryotic species with exon-intron structure. The reads will then be quantified with featureCounts and changes in the gene expression can be identified with DESeq2. This allows for analysis across various heat stress conditions.
+The table below outlines the core pipeline and specific tools used for the analysis. The first step will be preprocessing where Illumina sequences will first go through a quality control with FastQC and then further preprocessed with Trimmomatic which trims unwanted the sequence to improve quality. A second quality check with FastQC will be performed after trimming to verify the sequences are ready for assembly. The initial assembly will be produced using the Nanopore reads with either Flye or Canu. Flye is faster but will require more computational power compared to canu. The sequence will then be polished using Illumina short reads with Pilon software. The next step is to assess the quality of the assembly with BUSCO and QUAST before continuing with annotation. Both BRAKER2 and eggNOG-mapper will be used for structural and functional annotation. Finally, differential expression analysis will be performed by mapping RNA-seq reads to the newly polished assembly using STAR because this is a eukaryotic species with exon-intron structure. The reads will then be quantified with featureCounts and changes in the gene expression can be identified with DESeq2. This allows for analysis across various heat stress conditions.
 
 | Step | Task | Software / Tools |
 | :--- | :--- | :--- |
@@ -38,11 +42,8 @@ The table below outlines the core pipeline and specific tools used for the analy
 ## 3. Additional Analyses
 The following extra analyses are integrated into the workflow:
 
-* **Hi-C Scaffolding:** Using Hi-C data and **Yahs** to organize contigs into chromosome-level pseudomolecules.
-* **Organelle Genomics:** Targeted assembly and annotation of the **chloroplast genome**.
-* **Enrichment Analysis:** Performing **Gene Enrichment** on DEGs to identify active biological pathways under stress.
-* **Consensus Evaluation:** Using **Merqury** for k-mer based assembly assessment to ensure accuracy.
-* **Comparative Genomics:** Plotting **synteny** with a related genome to visualize evolutionary conservation.
+* **Scaffold Assembly with Hi-C Data:** I will use Hi-C Illumina data and the tool **Yahs** to identify contigs in close physical proximity. This allows the placement of contigs into pseudomolecules representative of the actual chromosomes.
+* **Assemble and Annotate the Chloroplast Genome:** I will perform a targeted assembly and annotation of the chloroplast genome using **GetOrganelle**. This will allow me to identify if specific chloroplast genes are differentially expressed during heat stress.
 
 ---
 
