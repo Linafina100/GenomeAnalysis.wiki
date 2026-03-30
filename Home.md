@@ -22,11 +22,11 @@ Extra Analysis:
 
 ## 2. Project Workflow Overview
 
-Th table below outlines the core pipeline and specific tools used for the analysis. The first step will be preprocessing where Illumina sequences will first go through a quality control with FastQC and then further preprocessed with Trimmomatic which trims unwanted the sequence to improve quality. After pre-processing, the sequences are ready for assembly. The initial assembly will be produced using the Nanopore reads with either Flye or Canu. Flye is faster but will require more computational power compared to canu. If there is time, both can be used and contiguity of the results can be compared. The sequence will then be polished using Illumina short reads with Pilon software. The next step is to assess the quality of the assembly with BUSCO and QUAST before continuing with annotation. Both BRAKER2 and eggNOG-mapper will be used for structural and functional annotation. Finally, differential expression analysis will be performed by mapping RNA-seq reads to the newly polished assembly using STAR. The reads will then be quantified with featureCounts and changes in the gene expression can be identified with DESeq2. This allows for analysis across various heat stress conditions.
+The table below outlines the core pipeline and specific tools used for the analysis. The first step will be preprocessing where Illumina sequences will first go through a quality control with FastQC and then further preprocessed with Trimmomatic which trims unwanted the sequence to improve quality. A second quality check with FastQC will be performed after trimming to verify the sequences are ready for assembly. The initial assembly will be produced using the Nanopore reads with either Flye or Canu. Flye is faster but will require more computational power compared to canu. If there is time, both can be used and contiguity of the results can be compared. The sequence will then be polished using Illumina short reads with Pilon software. The next step is to assess the quality of the assembly with BUSCO and QUAST before continuing with annotation. Both BRAKER2 and eggNOG-mapper will be used for structural and functional annotation. Finally, differential expression analysis will be performed by mapping RNA-seq reads to the newly polished assembly using STAR because this is a eukaryotic species with exon-intron structure. The reads will then be quantified with featureCounts and changes in the gene expression can be identified with DESeq2. This allows for analysis across various heat stress conditions.
 
 | Step | Task | Software / Tools |
 | :--- | :--- | :--- |
-| **1. Preprocessing** | Quality control and trimming of adapters/low-quality bases. | **FastQC** & **Trimmomatic** |
+| **1. Pre-processing** | Quality control and trimming of adapters/low-quality bases. | **FastQC** & **Trimmomatic** |
 | **2. Assembly** | De novo genome assembly using long Nanopore reads. | **Flye** or **Canu** |
 | **3. Polishing** | Improving draft assembly accuracy using Illumina short reads. | **Pilon** |
 | **4. Assessment** | Evaluating assembly completeness and quality metrics. | **BUSCO** & **QUAST** |
@@ -35,8 +35,8 @@ Th table below outlines the core pipeline and specific tools used for the analys
 
 ---
 
-## 3. Grade 5: Additional Analyses
-To fulfill the requirements for a Grade 5, the following extra analyses are integrated into the workflow:
+## 3. Additional Analyses
+The following extra analyses are integrated into the workflow:
 
 * **Hi-C Scaffolding:** Using Hi-C data and **Yahs** to organize contigs into chromosome-level pseudomolecules.
 * **Organelle Genomics:** Targeted assembly and annotation of the **chloroplast genome**.
@@ -47,7 +47,7 @@ To fulfill the requirements for a Grade 5, the following extra analyses are inte
 ---
 
 ## 4. Data Management and Organization
-* **Storage:** I will monitor the **32 Gb** UPPMAX home directory limit. 
+* **Storage:** I will monitor the **32 Gb** UPPMAX home directory limit. Skriv om SAMtools?
 * **Large Files:** I will use symbolic links (`ln -s`) to access raw data instead of copying files.
 * **Structure:** My working directory will be organized into `analyses/`, `code/`, and `data/` folders with numerical prefixes for clarity.
 * **Metadata:** I will maintain a structured CSV/TSV table to track sample variables and SRA identifiers.
