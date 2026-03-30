@@ -5,9 +5,11 @@
 The aim of this project is to produce a chromosome-level genome assembly of the moss Niphotrichum japonicum to study genetic basis of stress resilience, primarily heat resistance. This can provide valuable insights into the evolution of resilient plants and the mechanisms behind stress tolerance. 
 
 ### Research Questions:
-Primary Question: What specific genomic features and gene expression patterns allow N. japonicum to survive environmental heat stress? 
+Primary Question: Which genes and gene expression patterns allow N. japonicum to survive environmental heat stress? 
 
-Grade 5 Objective: How does the chloroplast genome and the presence of duplicated genes contribute to the evolutionary adaptation of this species? 
+Extra Analysis: 
+* How does the chloroplast genome affect this ability to tolerate heat?
+* presence of duplicated genes contribute to the evolutionary adaptation of this species? 
 
 ## Overview of the Project
 
