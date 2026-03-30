@@ -9,7 +9,7 @@ Primary Question: Which genes and gene expression patterns allow N. japonicum to
 
 Extra Analysis: 
 * How does the chloroplast genome affect this ability to tolerate heat?
-* presence of duplicated genes contribute to the evolutionary adaptation of this species? 
+* How does the presence of duplicated genes contribute to the evolutionary adaptation of this species? 
 
 ## Overview of the Project
 
@@ -20,12 +20,9 @@ Extra Analysis:
 | **Hi-C** | *N. japonicum* moss | Chromatin Interaction | Illumina |
 | **RNA-seq** | *N. japonicum* moss | Heat stress (various time spans) | Illumina |
 
-
-## Workflow
-A. Data Preprocessing and AssemblyQuality Control: Assess raw Nanopore, Illumina, and RNA-seq reads using FastQC.Preprocessing: Remove adapters and low-quality bases with Trimmomatic.De Novo Assembly: Assemble Nanopore long reads using Flye or Canu.Polishing: Improve the draft assembly accuracy using Illumina short reads with Pilon.Extra (Grade 5): Perform a separate assembly of the chloroplast genome using GetOrganelle.
-
 ## 2. Project Workflow Overview
-This table outlines the core pipeline and specific tools used for the analysis.
+
+This table outlines the core pipeline and specific tools used for the analysis. The first step will be preprocessing where Illumina sequences will first go through a quality control with FastQC and then further preprocessed with Trimmomatic which trims unwanted the sequence to improve quality. After pre-processing, the sequences are ready for assembly. The initial assembly will be produced using the Nanopore reads with either Flye or Canu. Flye is faster but will require more computational power compared to canu. If there is time, both can be used and contiguity of the results can be compared. The sequence will then be polished using Illumina short reads with Pilon software. The next step is to assess the quality of the assembly with BUSCO and QUAST before continuing with annotation. Both BRAKER2 and eggNOG-mapper will be used for structural and functional annotation. 
 
 | Step | Task | Software / Tools |
 | :--- | :--- | :--- |
@@ -33,10 +30,11 @@ This table outlines the core pipeline and specific tools used for the analysis.
 | **2. Assembly** | De novo genome assembly using long Nanopore reads. | **Flye** or **Canu** |
 | **3. Polishing** | Improving draft assembly accuracy using Illumina short reads. | **Pilon** |
 | **4. Assessment** | Evaluating assembly completeness and quality metrics. | **BUSCO** & **QUAST** |
-| **5. Annotation** | Structural gene prediction and functional biological assignment. | **BRAKER3** & **eggNOG-mapper** |
+| **5. Annotation** | Structural gene prediction and functional biological assignment. | **BRAKER2** & **eggNOG-mapper** |
 | **6. Expression** | Differential expression analysis across heat stress conditions. | **STAR**, **featureCounts**, & **DESeq2** |
 
 ---
+
 
 ## 3. Grade 5: Additional Analyses
 To fulfill the requirements for a Grade 5, the following extra analyses are integrated into the workflow:
