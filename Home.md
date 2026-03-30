@@ -22,7 +22,7 @@ Extra Analysis:
 
 ## 2. Project Workflow Overview
 
-This table outlines the core pipeline and specific tools used for the analysis. The first step will be preprocessing where Illumina sequences will first go through a quality control with FastQC and then further preprocessed with Trimmomatic which trims unwanted the sequence to improve quality. After pre-processing, the sequences are ready for assembly. The initial assembly will be produced using the Nanopore reads with either Flye or Canu. Flye is faster but will require more computational power compared to canu. If there is time, both can be used and contiguity of the results can be compared. The sequence will then be polished using Illumina short reads with Pilon software. The next step is to assess the quality of the assembly with BUSCO and QUAST before continuing with annotation. Both BRAKER2 and eggNOG-mapper will be used for structural and functional annotation. 
+Th table below outlines the core pipeline and specific tools used for the analysis. The first step will be preprocessing where Illumina sequences will first go through a quality control with FastQC and then further preprocessed with Trimmomatic which trims unwanted the sequence to improve quality. After pre-processing, the sequences are ready for assembly. The initial assembly will be produced using the Nanopore reads with either Flye or Canu. Flye is faster but will require more computational power compared to canu. If there is time, both can be used and contiguity of the results can be compared. The sequence will then be polished using Illumina short reads with Pilon software. The next step is to assess the quality of the assembly with BUSCO and QUAST before continuing with annotation. Both BRAKER2 and eggNOG-mapper will be used for structural and functional annotation. Finally, differential expression analysis will be performed by mapping RNA-seq reads to the newly polished assembly using STAR. The reads will then be quantified with featureCounts and changes in the gene expression can be identified with DESeq2. This allows for analysis across various heat stress conditions.
 
 | Step | Task | Software / Tools |
 | :--- | :--- | :--- |
@@ -34,7 +34,6 @@ This table outlines the core pipeline and specific tools used for the analysis. 
 | **6. Expression** | Differential expression analysis across heat stress conditions. | **STAR**, **featureCounts**, & **DESeq2** |
 
 ---
-
 
 ## 3. Grade 5: Additional Analyses
 To fulfill the requirements for a Grade 5, the following extra analyses are integrated into the workflow:
