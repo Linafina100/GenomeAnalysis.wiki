@@ -48,10 +48,10 @@ The following extra analyses are integrated into the workflow:
 ---
 
 ## 4. Data Management and Organization
-* **Storage:** I will monitor the **32 Gb** UPPMAX home directory limit. Skriv om SAMtools?
-* **Large Files:** I will use symbolic links (`ln -s`) to access raw data instead of copying files.
-* **Structure:** My working directory will be organized into `analyses/`, `code/`, and `data/` folders with numerical prefixes for clarity.
-* **Metadata:** I will maintain a structured CSV/TSV table to track sample variables and SRA identifiers.
+* **Storage:** I will monitor the 32 Gb UPPMAX home directory limit. 
+* **Large Files:** I will use symbolic links (`ln -s`) to access raw data instead of copying files. Large data files will be compressed.
+* **Structure:** My working directory will be organized into separate `analyses/`, `code/`, and `data/` folders with numerical prefixes. Smaller data files, such as final results, figures and text will be included in my repository while larger files will be ignored.
+* **Metadata:** I will maintain a structured csv table to track sample variables and SRA identifiers.
 
 ---
 
@@ -67,6 +67,6 @@ I have accounted for the following long-running tasks to meet the May 22nd deadl
 
 **Key Checkpoints:**
 * **April 15:** Genome assembly completed.
-* **April 28:** Structural and functional annotation completed.
-* **May 19:** Differential Expression (DE) analysis finalized.
+* **April 25:** Structural and functional annotation completed.
+* **May 15:** Differential Expression (DE) analysis finalized.
 * **May 22:** Wiki and extra analyses fully documented.
