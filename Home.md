@@ -68,5 +68,5 @@ I have accounted for the following long-running tasks to meet the May 22nd deadl
 **Key Checkpoints:**
 * **April 15:** Genome assembly completed.
 * **April 25:** Structural and functional annotation completed.
-* **May 15:** Differential Expression (DE) analysis finalized.
+* **May 15:** Differential Expression analysis finalized.
 * **May 22:** Wiki and extra analyses fully documented.
