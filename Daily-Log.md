@@ -1,0 +1,1 @@
+31/03-26: Finished project plan. Set up the structure of my directory. Linked whole-genome sequence files from the course directory to my raw data folder in my data folder. Started pre-processing raw data with FastQC allocating 2 cores and 1 hour. 
