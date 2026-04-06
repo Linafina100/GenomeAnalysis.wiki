@@ -12,4 +12,4 @@ Results showed:
 * Reverse only: 0.42%
 * Dropped: 0.03%
 
-These results confirm very high read quality and minimal data loss during trimming, consistent with previous FastQC analysis
+These results confirm very high read quality and minimal data loss during trimming, consistent with previous FastQC analysis. A second FastQC was performed to check qulaity of trimmed sequences. 
