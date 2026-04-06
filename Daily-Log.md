@@ -6,10 +6,10 @@
 
 Results showed:
 
-Input read pairs: 20,979,851
-Both surviving: 98.85%
-Forward only: 0.70%
-Reverse only: 0.42%
-Dropped: 0.03%
+* Input read pairs: 20,979,851
+* Both surviving: 98.85%
+* Forward only: 0.70%
+* Reverse only: 0.42%
+* Dropped: 0.03%
 
 These results confirm very high read quality and minimal data loss during trimming, consistent with previous FastQC analysis
