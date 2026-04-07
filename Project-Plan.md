@@ -1,3 +1,5 @@
+# Project Plan of Paper II
+
 ## 1. Project Aim and Research Questions:
 
 The aim of this project is to produce a chromosome-level genome assembly of the moss Niphotrichum japonicum to study genetic basis of stress resilience, primarily heat resistance. This can provide valuable insights into the evolution of resilient plants and the mechanisms behind stress tolerance. 
@@ -67,4 +69,4 @@ I have accounted for the following long-running tasks to meet the May 22nd deadl
 * **April 15:** Genome assembly completed.
 * **April 25:** Structural and functional annotation completed.
 * **May 15:** Differential Expression analysis finalized.
-* **May 22:** Wiki and extra analyses fully documented.
+* **May 21:** Wiki and extra analyses fully documented.
