@@ -14,14 +14,12 @@ Extra Analysis:
 
 ## 2. Project Overview
 
-## Overview of the Project
-
-| Data | Tissue | Stage / Condition | Tool |
-| :--- | :--- | :--- | :--- |
-| **DNA (WGS)** | *N. japonicum* moss | Standard / Control | Nanopore |
-| **DNA (WGS)** | *N. japonicum* moss | Standard / Control | Illumina |
-| **Hi-C** | *N. japonicum* moss | Chromatin Interaction | Illumina |
-| **RNA-seq** | *N. japonicum* moss | Heat stress (various time spans) | Illumina |
+| Data Type | Biological Source | Purpose | Sequencing Technology | Read Type & Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| DNA (WGS) | N. japonicum moss | Reference genome assembly | Nanopore | Long reads, higher error rate, useful for contig assembly |
+| DNA (WGS) | N. japonicum moss | Reference genome polishing | Illumina | Short paired-end reads, high accuracy |
+| Hi-C | N. japonicum moss | Chromatin interaction, scaffolding | Illumina | Paired-end reads, captures 3D genome structure |
+| RNA-seq | N. japonicum moss | Heat stress (multiple time points) | Illumina | Short reads, used for gene expression and annotation |
 
 ## 2. Project Workflow Overview
 
