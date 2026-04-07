@@ -42,8 +42,8 @@ The table below outlines the core pipeline and specific tools used for the analy
 ## 3. Additional Analyses
 The following extra analyses are integrated into the workflow:
 
-* **Scaffold Assembly with Hi-C Data:** I will use Hi-C Illumina data and the tool **Yahs** to identify contigs in close physical proximity. This allows the placement of contigs into pseudomolecules representative of the actual chromosomes.
-* **Assemble and Annotate the Chloroplast Genome:** I will perform a targeted assembly and annotation of the chloroplast genome using **GetOrganelle**. This will allow me to identify if specific chloroplast genes are differentially expressed during heat stress.
+* **Scaffold Assembly with Hi-C Data:** I will use Hi-C Illumina data and the tool Yahs to identify contigs in close physical proximity. This allows the placement of contigs into pseudomolecules representative of the actual chromosomes.
+* **Assemble and Annotate the Chloroplast Genome:** I will perform a targeted assembly and annotation of the chloroplast genome using GetOrganelle. This will allow me to identify if specific chloroplast genes are differentially expressed during heat stress.
 
 ---
 
