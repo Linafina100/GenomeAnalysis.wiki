@@ -8,9 +8,9 @@ Quality assessment of raw sequencing data was performed using FastQC. Analyses w
 
 | Forward Read (R1) | Reverse Read (R2) |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/Figures/Quality_per_basepair_R1initial.png" width="300"> | <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/Figures/Quality_per_basepair_R2initial.png" width="300"> |
+| <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/01_initial_qc/quality_r1_initial.png" width="300"> | <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/01_initial_qc/quality_r2_initial.png" width="300"> |
 | **a) Per base sequence quality (R1)** | **b) Per base sequence quality (R2)** |
-| <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/Figures/Adapter_content_R1initial.png" width="300"> | <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/Figures/Adapter_content_R2initial.png" width="300"> |
+| <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/01_initial_qc/adapter_r1_initial.png" width="300"> | <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/01_initial_qc/adapter_r2_initial.png" width="300"> |
 | **c) Adapter contamination (R1)** | **d) Adapter contamination (R2)** |
 
 Figure 1. Initial FastQC report results. a-b show Per base sequence quality for read 1 and read 2, and c-d adapter contamination for R1 and R2.
@@ -36,9 +36,9 @@ The post-trimming FastQC analysis, seen in Figures a-d confirms that the sequenc
 
 | Forward Read (R1) | Reverse Read (R2) |
 | :---: | :---: |
-| <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/Figures/Post%20trim/Quality_per_basepair_R1posttrim.png" width="300"> | <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/Figures/Post%20trim/Quality_per_basepair_R2posttrim.png" width="300"> |
+| <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/02_post_trim_qc/quality_r1_post_trim.png" width="300"> | <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/02_post_trim_qc/quality_r2_post_trim.png" width="300"> |
 | **a) Per base sequence quality (R1)** | **b) Per base sequence quality (R2)** |
-| <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/Figures/Post%20trim/Adapter_content_R1posttrim.png" width="300"> | <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/Figures/Post%20trim/Adapter_content_R2posttrim.png" width="300"> |
+| <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/02_post_trim_qc/adapter_r1_post_trim.png" width="300"> | <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/02_post_trim_qc/adapter_r2_post_trim.png" width="300"> |
 | **c) Adapter contamination (R1)** | **d) Adapter contamination (R2)** |
 
 Figure 2. FastQC report results after trimming. a-b show Per base sequence quality for read 1 and read 2, and c-d adapter contamination for R1 and R2.
