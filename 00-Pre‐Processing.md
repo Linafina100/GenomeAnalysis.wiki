@@ -27,3 +27,13 @@ These results confirm that the input data were of high quality and required only
 
 # Post-trimming FastQC Quality Control
 A second quality assessment was performed using FastQC on the trimmed paired end reads. This step was conducted to verify that sequence quality remained high after trimming and that the reads were ready for genome assembly.
+
+The post-trimming FastQC analysis, seen in Figures a-d confirms that the sequencing data remained of high quality after preprocessing. Both forward and reverse reads show consistently high per-base quality scores across the read length, with only a slight decline toward the ends, which is expected for Illumina data. No adapter contamination was detected, indicating that trimming was appropriately conservative and did not introduce artifacts. Overall, the results validate that the dataset was already of high quality and required only minimal trimming, and the processed reads are well suited for downstream genome assembly.
+
+
+| Forward Read (R1) | Reverse Read (R2) |
+| :---: | :---: |
+| <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/Figures/Post%20trim/Quality_per_basepair_R1posttrim.png" width="300"> | <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/Figures/Post%20trim/Quality_per_basepair_R2posttrim.png" width="300"> |
+| **a) Per base sequence quality (R1)** | **b) Per base sequence quality (R2)** |
+| <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/Figures/Post%20trim/Adapter_content_R1posttrim.png" width="300"> | <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/Figures/Post%20trim/Adapter_content_R2posttrim.png" width="300"> |
+| **c) Adapter contamination (R1)** | **d) Adapter contamination (R2)** |
