@@ -1,5 +1,5 @@
 # 0.1 Initial Quality Control
-Quality assessment of raw sequencing data was performed using FastQC. Analyses were done on chromosome 3 and whole genome datasets (used for later analysis) using 2 to 4 CPU cores depending on file size. The FastQC reports for chromosome 3 Illumina reads indicated high overall sequence quality as seen in the basic statistics below for the forward strand, with strong per base quality scores and no detectable adapter contamination.
+Quality assessment of raw sequencing data was performed using FastQC. Analyses were done on chromosome 3 and whole genome datasets (used for later analysis) using 2 to 4 CPU cores depending on file size. The FastQC reports for chromosome 3 Illumina reads indicated high overall sequence quality as seen in the basic statistics below for the forward strand, with strong per base quality scores and no detectable adapter contamination. This indicated that only minimal preprocessing would be required prior to assembly.
 
 <img width="527" height="424" alt="Screenshot 2026-04-08 at 09 57 09" src="https://github.com/user-attachments/assets/2aea1c0e-76e1-4164-8c65-a1f322aeffe6" />
 
