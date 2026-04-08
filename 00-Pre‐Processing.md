@@ -14,9 +14,16 @@ Quality assessment of raw sequencing data was performed using FastQC. Analyses w
 | **c) Adapter contamination (R1)** | **d) Adapter contamination (R2)** |
 
 # 0.2 Trimming
-Preprocessing of Illumina reads for chromosome 3 was done by trimming read ends by removing lower quality bases using Trimmomatic (v0.39). Because of the high quality of the reads found in the FastQC reports, trimming was done conservatively using the following parameters: a sliding window approach (4:15), removal of leading and trailing bases with quality below 3, and a minimum read length threshold of 36 base pairs. The analysis was executed using 4 CPU cores. An initial trimming run was interrupted due to loss of SSH connection, and no log file was generated. To obtain trimming statistics, the trimming step was repeated with output logging.
+Preprocessing of Illumina reads for chromosome 3 was done by trimming read ends by removing lower quality bases using Trimmomatic (v0.39). Because of the high quality of the reads found in the FastQC reports, trimming was done conservatively using the following parameters: a sliding window approach (4:15), removal of leading and trailing bases with quality below 3, and a minimum read length threshold of 36 base pairs. The analysis was executed using 4 CPU cores. An initial trimming run was interrupted due to loss of SSH connection, and no log file was generated. To obtain trimming statistics, the trimming step was repeated with output logging. Trimmomatic output statistics below indicate that 20,979,851 read pairs were processed, of which 98.85% survived as properly paired reads. A small proportion of reads survived as singletons (0.70% forward only and 0.42% reverse only), while only 0.03% of reads were dropped. 
 
-Trimmomatic output statistics indicated that 20,979,851 read pairs were processed, of which 98.85% survived as properly paired reads. A small proportion of reads survived as singletons (0.70% forward only and 0.42% reverse only), while only 0.03% of reads were dropped. These results confirm that the input data were of high quality and required only minimal trimming, consistent with the initial FastQC analysis.
+| Category | Read Count / Pairs | Percentage | Description |
+| :--- | :--- | :--- | :--- |
+| **Both Surviving** | 20,737,992 | 98.85% | Both R1 and R2 passed quality/length filters. |
+| **Forward Only** | 147,044 | 0.70% | Only the R1 read passed; R2 was dropped. |
+| **Reverse Only** | 88,049 | 0.42% | Only the R2 read passed; R1 was dropped. |
+| **Dropped** | 6,766 | 0.03% | Both reads in the pair failed quality/length filters. |
+
+These results confirm that the input data were of high quality and required only minimal trimming, consistent with the initial FastQC analysis.
 
 # Post-trimming FastQC Quality Control
 A second quality assessment was performed using FastQC on the trimmed paired end reads. This step was conducted to verify that sequence quality remained high after trimming and that the reads were ready for genome assembly.
