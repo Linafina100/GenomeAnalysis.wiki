@@ -15,3 +15,5 @@ Results showed:
 These results confirm very high read quality and minimal data loss during trimming, consistent with previous FastQC analysis. A second FastQC was performed to check qulaity of trimmed sequences. 
 
 07/04-26: Updated wiki and wrote pre-processing part.
+
+13/04-26: Fixed figures folder and gitignore. Wrote assembly script and started assembly run.
