@@ -15,7 +15,11 @@ Quality assessment of raw sequencing data was performed using FastQC. Analyses w
 
 Figure 1. Initial FastQC report results for illumina sequences. a-b show Per base sequence quality for read 1 and read 2, and c-d adapter contamination for R1 and R2.
 
-The fastqc reports for the nanopore reads indicated lower quality.
+The FastQC reports for the Nanopore reads indicated lower and more variable sequence quality compared to the Illumina data. As shown in Figure 2a, the per base sequence quality is generally lower, with median Phred scores predominantly in the moderate range and increased variability across read positions. This is expected for Nanopore sequencing, which is known to have higher error rates than short read technologies.
+
+The sequence length distribution (Figure 2b) shows a wide range of read lengths, with a large proportion of shorter reads and a long tail extending to reads above 100 kb. This broad distribution is characteristic of long read sequencing and is advantageous for genome assembly, as longer reads can span repetitive regions and improve contiguity.
+
+Despite the lower base level accuracy, the Nanopore data are suitable for downstream assembly due to their length and coverage. No additional trimming was performed, as the dataset was already provided in a cleaned format and long read assembly tools are designed to handle the inherent error profile of Nanopore sequencing.
 
 # 2 Trimming
 Preprocessing of Illumina reads for chromosome 3 was done by trimming read ends by removing lower quality bases using Trimmomatic (v0.39). Because of the high quality of the reads found in the FastQC reports, trimming was done conservatively using the following parameters: a sliding window approach (4:15), removal of leading and trailing bases with quality below 3, and a minimum read length threshold of 36 base pairs. The analysis was executed using 2 CPU cores. An initial trimming run was interrupted due to loss of SSH connection, and no log file was generated. To obtain trimming statistics, the trimming step was repeated with output logging. Trimmomatic output statistics seen below in Table 1. indicate that 20,979,851 read pairs were processed, of which 98.85% survived as properly paired reads. A small proportion of reads survived as singletons (0.70% forward only and 0.42% reverse only), while only 0.03% of reads were dropped. 
