@@ -17,3 +17,5 @@ These results confirm very high read quality and minimal data loss during trimmi
 07/04-26: Updated wiki and wrote pre-processing part.
 
 13/04-26: Fixed figures folder and gitignore. Wrote assembly script and started assembly run. Successful flye run, key statistics summarised in 01 Assembly.
+
+14/04-26: Created script for polishing. 
