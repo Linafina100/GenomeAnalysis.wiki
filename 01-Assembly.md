@@ -1,6 +1,6 @@
 ### 1. Genome Assembly (Flye) - Nanopore
 
-The initial draft assembly of Chromosome 3 was performed using Flye (v.X.X.X) with Nanopore long-read data. 
+The initial draft assembly of Chromosome 3 was performed using Flye with Nanopore long-read data. 
 
 #### 1.1 Initial Assembly Summary Statistics
 
