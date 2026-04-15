@@ -11,7 +11,7 @@ To determine if the polishing step structurally improved the assembly, we compar
 Table 1. Summary of QUAST statistics, comparing the initial Flye assembly to assembly post polishing.
 figures/QUAST/Summary_table.png
 
-The total length increased by roughly 20 kb, indicating that Pilon successfully filled in missing deletions. The L50 remained stable, meaning the polishing process did not break the contigs apart. 
+The total length increased by roughly 20 kb, indicating that Pilon successfully filled in missing deletions. The L50 remained stable, meaning the polishing process did not break the contigs apart. Because we are only assembeling chromosome 3, it is hard to compare these numbers to the article where the whole-genome was assembled.
 
 figures/QUAST/Summary_table.png
 
