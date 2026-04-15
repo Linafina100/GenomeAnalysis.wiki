@@ -18,4 +18,6 @@ These results confirm very high read quality and minimal data loss during trimmi
 
 13/04-26: Fixed figures folder and gitignore. Wrote assembly script and started assembly run. Successful flye run, key statistics summarised in 01 Assembly.
 
-14/04-26: Created script for polishing. 
+14/04-26: Created script for polishing. Ran polishing.
+
+15/04-26: Evaluated assembly with Quast and BUSCO and masked repetitive sequences with DNAMasker. Worked on wiki.
