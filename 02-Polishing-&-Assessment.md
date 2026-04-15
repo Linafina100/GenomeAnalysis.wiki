@@ -1,22 +1,19 @@
 ## Assembly Polishing and Assessment
 
 ### 1. Polishing with Pilon
-**Aim:** Draft assemblies generated exclusively from long-read sequencing technologies (like Nanopore) often contain a high rate of small insertions and deletions (indels), particularly in homopolymer regions. The goal of this step was to correct these sequence errors to improve the overall accuracy of Chromosome 3 before downstream annotation. 
+Draft assemblies generated from long-read sequencing technologies like Nanopore, often contain a higher error rate which could be seen in the FastQC report, see 01 Pre-proccessing. The goal of this step was to correct these sequence errors to improve the overall accuracy of Chromosome 3 before annotation. 
 
-**Methods:** We used **Pilon** to polish the Flye draft assembly. Pilon utilizes highly accurate, short paired-end Illumina reads, mapping them back to the draft genome to identify and correct structural inconsistencies. The exact script used (`5_pilon_polishing_chr3.sh`) can be found in the repository's code directory.
+The polishing was performed with Pilon software to improve the Flye draft assembly by using more accurate, short Illumina reads, mapping them back to the draft genome to identify and correct structural inconsistencies. The exact script used (`5_pilon_polishing_chr3.sh`) can be found in the repository's code directory.
 
-### 2. Contiguity Assessment (QUAST)
-To determine if the polishing step structurally improved the assembly, we compared the pre-polished and post-polished fasta files using **QUAST**.
+### 2. Assembly Evaluation
+To determine if the polishing step structurally improved the assembly, we compared the pre-polished and post-polished fasta files using QUAST. The statistics of this analysis can be seen in Table 1 below.
 
-| Metric | Flye Draft (Pre-Polished) | Pilon (Post-Polished) |
-| :--- | :--- | :--- |
-| **Total Length** | [Insert Draft Length] | [Insert Polished Length] |
-| **Number of Contigs** | [Insert Draft Contigs] | [Insert Polished Contigs] |
-| **N50** | [Insert Draft N50] | [Insert Polished N50] |
-| **L50** | [Insert Draft L50] | [Insert Polished L50] |
-| **GC %** | [Insert Draft GC] | [Insert Polished GC] |
+Table 1. Summary of QUAST statistics, comparing the initial Flye assembly to assembly post polishing.
+figures/QUAST/Summary_table.png
 
-**Interpretation:** [Write 1-2 sentences here about what the numbers mean. For example: "The total length increased by X kb, indicating that Pilon successfully filled in missing deletions. The L50 remained stable, meaning the polishing process did not break our contigs apart."]
+The total length increased by roughly 20 kb, indicating that Pilon successfully filled in missing deletions. The L50 remained stable, meaning the polishing process did not break the contigs apart. 
+
+figures/QUAST/Summary_table.png
 
 ### 3. Gene Completeness Assessment (BUSCO)
 To assess the biological quality and gene completeness of our polished Chromosome 3, we ran **BUSCO** using the `embryophyta_odb10` dataset (which contains 1,614 highly conserved plant genes).
