@@ -11,7 +11,7 @@ The following extra analyses are integrated into the workflow:
 * Scaffold Assembly with Hi-C Data:
 Hi-C Illumina data from the whole-genome dataset will be used together with the tool Yahs to identify contigs in close physical proximity. This enables the organization of assembled contigs into chromosome-level pseudomolecules.
 * Chloroplast Genome Assembly and Annotation:
-The chloroplast genome will be assembled using the tool GetOrganelle. This analysis requires the use of whole-genome sequencing reads, as organellar DNA is not guaranteed to be present in the chromosome 3 subset. Using only chromosome-specific reads would risk missing chloroplast sequences entirely. The assembled chloroplast genome will then be annotated to investigate potential roles in heat stress response.
+The chloroplast genome will be assembled using the tool GetOrganelle. This analysis requires the use of whole-genome sequencing reads, as organellar DNA is not guaranteed to be present in the chromosome 3 subset. The assembled chloroplast genome will then be annotated to study a potential role in heat stress response.
 
 ---
 
@@ -45,8 +45,8 @@ The table below outlines the core pipeline and specific tools used for the analy
 ## 4. Additional Analyses
 The following extra analyses are integrated into the workflow:
 
-* **Scaffold Assembly with Hi-C Data:** I will use Hi-C Illumina data and the tool Yahs to identify contigs in close physical proximity. This allows the placement of contigs into pseudomolecules representative of the actual chromosomes.
-* **Assemble and Annotate the Chloroplast Genome:** I will perform a assembly and annotation of the chloroplast genome using GetOrganelle and the whole genome raw data. This will allow me to identify if specific chloroplast genes are differentially expressed during heat stress.
+* **Scaffold Assembly with Hi-C Data:** Hi-C Illumina data and Yahs tools will be used to identify contigs in close physical proximity. This allows the placement of contigs into pseudomolecules representative of the actual chromosomes.
+* **Assembly and Annotatation of the Chloroplast Genome:** Assembly and annotation of the chloroplast genome will be performed using GetOrganelle and the whole genome raw data. This will allow me to identify if specific chloroplast genes are differentially expressed during heat stress.
 
 ---
 
