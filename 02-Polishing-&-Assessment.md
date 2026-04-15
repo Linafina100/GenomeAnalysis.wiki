@@ -9,16 +9,19 @@ The polishing was performed with Pilon software to improve the Flye draft assemb
 To determine if the polishing step structurally improved the assembly, we compared the pre-polished and post-polished fasta files using QUAST. The statistics of this analysis can be seen in Table 1 below.
 
 Table 1. Summary of QUAST statistics, comparing the initial Flye assembly to assembly post polishing.
-figures/QUAST/Summary_table.png
+
+<img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/QUAST/Summary_table.png" width="500">
 
 The total length increased by roughly 20 kb, indicating that Pilon successfully filled in missing deletions. The L50 remained stable, meaning the polishing process did not break the contigs apart. Because we are only assembeling chromosome 3, it is hard to compare these numbers to the article where the whole-genome was assembled.
 
-figures/QUAST/Summary_table.png
+<img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/QUAST/Plot_Cum_Length.png" width="700">
+
+The cumulative contig length plot shows that the polished assembly closely follows the same distribution as the draft assembly, indicating that Pilon did not introduce major structural changes. The slight increase in total assembly length suggests that small errors such as deletions were corrected. Overall, polishing improved sequence accuracy while preserving the original contiguity of the assembly.
 
 ### 3. Gene Completeness Assessment (BUSCO)
-To assess the biological quality and gene completeness of our polished Chromosome 3, we ran **BUSCO** using the `embryophyta_odb10` dataset (which contains 1,614 highly conserved plant genes).
+To assess the biological quality and gene completeness of our polished Chromosome 3, BUSCO was ran on the assembly using the `embryophyta_odb10` dataset (which contains 1,614 highly conserved plant genes). Results can be seen below.
 
 **Results:**
 `C:9.4%[S:9.0%,D:0.4%],F:0.4%,M:90.1%,n:1614,E:3.9%`
 
-**Interpretation:** While a score of 90.1% Missing (M) might initially seem alarming, it is the expected biological result for this specific analysis. The `embryophyta` database checks for universal core genes that belong to an *entire* plant genome. Because we are exclusively analyzing Chromosome 3, the vast majority of those 1,614 core genes are physically located on other chromosomes. Therefore, finding 152 complete core genes densely packed onto a single 17Mb chromosome indicates a high-quality, gene-rich assembly that is ready for downstream structural annotation.
+While a score of 90.1% Missing (M) is the expected biological result for this specific analysis. The `embryophyta` database checks for universal core genes that belong to an *entire* plant genome. Because we are exclusively analyzing Chromosome 3, the vast majority of those 1,614 core genes are physically located on other chromosomes. Therefore, finding 152 complete core genes densely packed onto a single 17Mb chromosome indicates a high-quality, gene-rich assembly that is ready for structural annotation.
