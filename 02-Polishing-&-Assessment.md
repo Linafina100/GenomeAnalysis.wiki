@@ -6,6 +6,8 @@ Draft assemblies generated from long-read sequencing technologies like Nanopore,
 The polishing was performed with Pilon software to improve the Flye draft assembly by using more accurate, short Illumina reads, mapping them back to the draft genome to identify and correct structural inconsistencies. The exact script used (`5_pilon_polishing_chr3.sh`) can be found in the repository's code directory.
 
 ### 2. Assembly Evaluation
+
+## 2.1 Comparing Pre- and Post Polishing with QUAST
 To determine if the polishing step structurally improved the assembly, we compared the pre-polished and post-polished fasta files using QUAST. The statistics of this analysis can be seen in Table 1 below.
 
 Table 1. Summary of QUAST statistics, comparing the initial Flye assembly to assembly post polishing.
@@ -18,7 +20,7 @@ The total length increased by roughly 20 kb, indicating that Pilon successfully 
 
 The cumulative contig length plot shows that the polished assembly closely follows the same distribution as the draft assembly, indicating that Pilon did not introduce major structural changes. The slight increase in total assembly length suggests that small errors such as deletions were corrected. Overall, polishing improved sequence accuracy while preserving the original contiguity of the assembly.
 
-### 3. Gene Completeness Assessment (BUSCO)
+### 3. Gene Completeness Assessment with BUSCO
 To assess the biological quality and gene completeness of our polished Chromosome 3, BUSCO was ran on the assembly using the `embryophyta_odb10` dataset (which contains 1,614 highly conserved plant genes). Results can be seen below.
 
 **Results:**
