@@ -6,24 +6,30 @@ The aim of this project is to produce a chromosome-level genome assembly of the 
 ### Research Questions:
 Primary Question: Which genes and gene expression patterns allow N. japonicum to survive environmental heat stress? 
 
-Extra Analysis: 
-* How can Hi-C data be used to organize the draft assembly into chromosome-level pseudomolecules?
-* What unique genetic features does the chloroplast genome contain, and how do they respond to heat stress?
+The following extra analyses are integrated into the workflow:
+
+* Scaffold Assembly with Hi-C Data:
+Hi-C Illumina data from the whole-genome dataset will be used together with the tool Yahs to identify contigs in close physical proximity. This enables the organization of assembled contigs into chromosome-level pseudomolecules.
+* Chloroplast Genome Assembly and Annotation:
+The chloroplast genome will be assembled using the tool GetOrganelle. This analysis requires the use of whole-genome sequencing reads, as organellar DNA is not guaranteed to be present in the chromosome 3 subset. Using only chromosome-specific reads would risk missing chloroplast sequences entirely. The assembled chloroplast genome will then be annotated to investigate potential roles in heat stress response.
 
 ---
 
 ## 2. Project Overview
 
-| Data Type | Biological Source | Purpose | Sequencing Technology | Read Type & Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| DNA (WGS) | N. japonicum moss | Reference genome assembly | Nanopore | Long reads, higher error rate, useful for contig assembly |
-| DNA (WGS) | N. japonicum moss | Reference genome polishing | Illumina | Short paired-end reads, high accuracy |
-| Hi-C | N. japonicum moss | Chromatin interaction, scaffolding | Illumina | Paired-end reads, captures 3D genome structure |
-| RNA-seq | N. japonicum moss | Heat stress (multiple time points) | Illumina | Short reads, used for gene expression and annotation |
+| Data Type | Biological Source | Purpose | Sequencing Technology | Read Type & Notes | 
+| :--- | :--- | :--- | :--- | :--- | 
+| DNA (WGS) | *N. japonicum* moss | Chromosome 3 assembly | Nanopore | Long reads, higher error rate, useful for contig assembly |
+| DNA (WGS) | *N. japonicum* moss | Assembly polishing | Illumina | Short paired-end reads, high accuracy |
+| RNA-seq | *N. japonicum* moss | Heat stress (gene expression analysis on chr3) | Illumina | Short reads mapped to chromosome 3 assembly |
+| Hi-C | *N. japonicum* moss | Chromatin interaction, scaffolding (extra analysis) | Illumina | Paired-end reads, captures 3D genome structure | 
+| DNA (WGS) | *N. japonicum* moss | Chloroplast genome assembly (extra analysis) | Illumina | Whole-genome reads required to capture organellar DNA |
 
-## 2. Project Workflow Overview
+The primary analysis in this project is restricted to chromosome 3, and therefore only chromosome-specific datasets are used for assembly, polishing, and expression analysis. Whole-genome datasets are only used for additional chloroplast genome analyses where broader genomic context is required.
 
-The table below outlines the core pipeline and specific tools used for the analysis. The first step will be preprocessing where Illumina sequences will first go through a quality control with FastQC and then further preprocessed with Trimmomatic which trims unwanted the sequence to improve quality. A second quality check with FastQC will be performed after trimming to verify the sequences are ready for assembly. The initial assembly will be produced using the Nanopore reads with either Flye or Canu. Flye is faster but will require more computational power compared to canu. The sequence will then be polished using Illumina short reads with Pilon software. The next step is to assess the quality of the assembly with BUSCO and QUAST before continuing with annotation. Both BRAKER2 and eggNOG-mapper will be used for structural and functional annotation. Finally, differential expression analysis will be performed by mapping RNA-seq reads to the newly polished assembly using STAR because this is a eukaryotic species with exon-intron structure. The reads will then be quantified with featureCounts and changes in the gene expression can be identified with DESeq2. This allows for analysis across various heat stress conditions.
+## 3. Project Workflow Overview
+
+The table below outlines the core pipeline and specific tools used for the analysis. The first step will be preprocessing where Illumina sequences will first go through a quality control with FastQC and then further preprocessed with Trimmomatic which trims unwanted the sequence to improve quality. A second quality check with FastQC will be performed after trimming to verify the sequences are ready for assembly. The initial assembly of chromosome 3 will be produced using Nanopore reads from the chromosome-specific dataset, while whole-genome datasets will be used for complementary analyses such as chloroplast genome assembly and Hi-C–based scaffolding. The initial assembly will be produced using the Nanopore reads with either Flye or Canu. Flye is faster but will require more computational power compared to canu. The sequence will then be polished using Illumina short reads with Pilon software. The next step is to assess the quality of the assembly with BUSCO and QUAST before continuing with annotation. Both BRAKER3 and eggNOG-mapper will be used for structural and functional annotation. Finally, differential expression analysis will be performed by mapping RNA-seq reads to the newly polished assembly using STAR because this is a eukaryotic species with exon-intron structure. The reads will then be quantified with featureCounts and changes in the gene expression can be identified with DESeq2. This allows for analysis across various heat stress conditions.
 
 | Step | Task | Software / Tools |
 | :--- | :--- | :--- |
@@ -31,12 +37,12 @@ The table below outlines the core pipeline and specific tools used for the analy
 | **2. Assembly** | De novo genome assembly using long Nanopore reads. | **Flye** or **Canu** |
 | **3. Polishing** | Improving draft assembly accuracy using Illumina short reads. | **Pilon** |
 | **4. Assessment** | Evaluating assembly completeness and quality metrics. | **BUSCO** & **QUAST** |
-| **5. Annotation** | Structural gene prediction and functional biological assignment. | **BRAKER2** & **eggNOG-mapper** |
+| **5. Annotation** | Structural gene prediction and functional biological assignment. | **BRAKER3** & **eggNOG-mapper** |
 | **6. Expression** | Differential expression analysis across heat stress conditions. | **STAR**, **featureCounts**, & **DESeq2** |
 
 ---
 
-## 3. Additional Analyses
+## 4. Additional Analyses
 The following extra analyses are integrated into the workflow:
 
 * **Scaffold Assembly with Hi-C Data:** I will use Hi-C Illumina data and the tool Yahs to identify contigs in close physical proximity. This allows the placement of contigs into pseudomolecules representative of the actual chromosomes.
@@ -44,7 +50,7 @@ The following extra analyses are integrated into the workflow:
 
 ---
 
-## 4. Data Management and Organization
+## 5. Data Management and Organization
 * **Storage:** I will monitor the 32 Gb UPPMAX home directory limit. 
 * **Large Files:** I will use symbolic links (`ln -s`) to access raw data instead of copying files. Large data files will be compressed.
 * **Structure:** My working directory will be organized into separate `analyses/`, `code/`, and `data/` folders with numerical prefixes. Smaller data files, such as final results, figures and text will be included in my repository while larger files will be ignored.
@@ -52,7 +58,7 @@ The following extra analyses are integrated into the workflow:
 
 ---
 
-## 5. Timeframe and Bottlenecks
+## 6. Timeframe and Bottlenecks
 I have accounted for the following long-running tasks to meet the May 22nd deadline:
 
 | Analysis | Software | Estimated Running Time |
