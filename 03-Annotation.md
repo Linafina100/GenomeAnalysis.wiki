@@ -1,9 +1,9 @@
-## Structural Annotation
+## Annotation
 
 ### 1. Repeat Masking
 According to the article, 34.74% of the assembled genome consited of repeat sequences. Because structural annotation software might incorrectly identify these repetitive regions as protein-coding genes, it is important to mask these sequences. The goal of this step was to identify and soft-mask these repeats on Chromosome 3 to prepare for accurate gene prediction.
 
-In this part, RepeatMasker was used to screen the polished Chromosome 3 assembly. Because the organism of interest is the *Niphotrichum japonicum*, `embryophyta` (land plants) repeat database was used in this script. Soft-masking (`-xsmall`) was applied to convert repetitive sequences into lowercase letters rather than replacing them with Ns, preserving the underlying sequence context for downstream tools. The execution script (`8_repeat_masking.sh`) is available in the code repository.
+In this part, RepeatMasker was used to screen the polished Chromosome 3 assembly. Because the organism of interest is the Niphotrichum japonicum, `embryophyta` (land plants) repeat database was used in this script. Soft-masking (`-xsmall`) was applied to convert repetitive sequences into lowercase letters rather than replacing them with Ns, preserving the underlying sequence context for downstream tools. The execution script (`8_repeat_masking.sh`) is available in the code repository.
 
 **Results:**
 * **Total length processed:** 17,208,405 bp
