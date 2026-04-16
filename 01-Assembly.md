@@ -2,7 +2,7 @@
 
 Genome assembly of chromosome 3 was performed using long-read Nanopore sequencing data. The assembly was performed with Flye, a de-novo genome assembler for long reads which can be used on any genome. It can handle noisy long-read data and produce contiguous assemblies, which is suitable when handling Nanopore reads. Raw Nanopore reads were provided in FASTQ format and could therefore be used directly as input without additional trimming. Assembly was executed using the --nano-raw option, which is optimized for raw Nanopore reads. The analysis was run on the UPPMAX cluster using 16 CPU cores and 64 GB of memory, with a maximum runtime of 5 hours.
 
-The assembly output was written to a dedicated directory within the analyses folder (analyses/02_genome_assembly/flye_output) to maintain a clear separation between workflow steps. Flye performs multiple internal steps, including read error correction, construction of a repeat graph, contig generation, and an initial polishing step based on the input reads. The final assembled genome was obtained as assembly.fasta and used for polishing and analysis.
+Flye performs multiple internal steps, including read error correction, construction of a repeat overlap graph, contig generation, and an initial polishing step based on the input reads. The final assembled genome was obtained as assembly.fasta and used for polishing and analysis.
 
 #### 1.1 Initial Assembly Summary Statistics
 
@@ -25,7 +25,6 @@ Table 2. Statistics of largest contigs.
 | `contig_26` | 1,724,286 | 590x | N |
 | `contig_38` | 1,265,633 | 598x | N |
 
-#### 1.3 Key Observations
-* **Exceptional Depth:** The primary contigs exhibit an extremely high and consistent read coverage (approx. 590x), indicating high confidence in the overlap graph.
-* **Circular Elements:** `contig_37` (104,708 bp) successfully assembled into a closed circular loop, likely representing an organelle genome (mitochondria/chloroplast) captured during sequencing.
+#### 1.3 Discussion
+The coverage of the primary contigs is very high, approximately 590x, which is indicating high confidence in the overlap graph. The number of contigs is relatively good for a plant genome as the moss Niphotrichum japonicum contains 34.74% of repeat sequences. (SKRIV MER?) `contig_37` (104,708 bp) successfully assembled into a closed circular loop, likely representing an organelle genome (mitochondria/chloroplast) captured during sequencing.
 
