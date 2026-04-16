@@ -17,7 +17,7 @@ Figure 1. Initial FastQC report results for illumina reads. a-b show Per base se
 
 The FastQC reports for the Nanopore reads indicated lower and more variable sequence quality compared to the Illumina data. As shown in Figure 2a, the per base sequence quality is generally lower, with median Phred scores predominantly in the lower range (<20) and increased variability across read positions. This is expected for Nanopore sequencing, which is known to have higher error rates than short read technologies.
 
-The sequence length distribution (Figure 2b) shows a wide range of read lengths, with a large proportion of shorter reads and a long tail extending to reads above 100 kb. This broad distribution is characteristic of long read sequencing and is advantageous for genome assembly, as longer reads can span repetitive regions and improve contiguity.
+The sequence length distribution (Figure 2b) shows a wide range of read lengths between 40-142299 bp, with a large proportion of shorter reads and a long tail extending to reads above 100 kb. This broad distribution is characteristic of long read sequencing and is advantageous for genome assembly, as longer reads can span repetitive regions and improve contiguity.
 
 Despite the lower base level accuracy, the Nanopore data is ready for assembly due to the sequence length and coverage. No additional trimming was performed, as the dataset was already provided in a clean format and long read assembly tools are designed to handle the inherent error profile of Nanopore sequencing.
 
