@@ -18,13 +18,14 @@ The total length increased by roughly 20 kb, indicating that Pilon successfully 
 
 <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/QUAST/Plot_Cum_Length.png" width="700">
 
-The cumulative contig length plot shows that the polished assembly closely follows the same distribution as the draft assembly, indicating that Pilon did not introduce major structural changes. The slight increase in total assembly length suggests that small errors such as deletions were corrected. Overall, polishing improved sequence accuracy while preserving the original contiguity of the assembly.
+Figure 1. Cumulative length of the initial assembly (draft) vs the polished assembly.
+
+The cumulative contig length plot in Figure 1, shows that the polished assembly closely follows the same distribution as the draft assembly, indicating that Pilon did not introduce major structural changes. The slight increase in total assembly length suggests that small errors such as deletions were corrected. Overall, polishing improved sequence accuracy while preserving the original contiguity of the assembly.
 
 ### 3. Gene Completeness Assessment with BUSCO
 To assess the biological quality and gene completeness of our polished Chromosome 3, BUSCO was ran on the assembly using the `embryophyta_odb10` dataset (which contains 1,614 highly conserved plant genes). Results can be seen below.
 
-### Gene Completeness Assessment (BUSCO)
-
+Table 2. BUSCO results of the polished assmebly.
 | BUSCO Category | Count | Percentage |
 | :--- | :--- | :--- |
 | **Complete BUSCOs (C)** | 152 | 9.4% |
