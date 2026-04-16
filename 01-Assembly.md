@@ -4,27 +4,39 @@ Genome assembly of chromosome 3 was performed using long-read Nanopore sequencin
 
 Flye performs multiple internal steps, including read error correction, construction of a repeat overlap graph, contig generation, and an initial polishing step based on the input reads. The final assembled genome was obtained as assembly.fasta and used for polishing and analysis.
 
-#### 1.1 Initial Assembly Summary Statistics
+#### 1.1 Initial Assembly Statistics
 
-Table 1. Statistics of initial assembly of nanopore reads with Flye.
-| Metric | Value |
-| :--- | :--- |
-| **Total Contigs** | 60 |
-| **Longest Contig** | 2,922,085 bp |
-| **Average Coverage** | ~590x |
+Table 1. Results from initial Flye assembly.
+| seq_name | length | cov. | circ. | repeat | mult. | alt_group | graph_path |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| contig_9 | 2922085 | 588 | N | N | 1 | * | 10,11,-10,9,* |
+| contig_92 | 2296776 | 610 | N | N | 1 | * | 89,92 |
+| contig_113 | 1854480 | 574 | N | N | 1 | * | *,113 |
+| contig_26 | 1724286 | 590 | N | N | 1 | * | 126,129,-27,26,89 |
+| contig_38 | 1265633 | 598 | N | N | 1 | * | 135,-136,135,38,73,-75,-73 |
+| contig_128 | 1082798 | 590 | N | N | 1 | * | 128 |
+| contig_2 | 1045829 | 594 | N | N | 1 | * | 94,95,-94,2 |
+| contig_74 | 619105 | 598 | N | N | 1 | * | 74,78 |
+| contig_3 | 490403 | 568 | N | N | 1 | * | 3,124,-6,124,-6,124 |
+| contig_125 | 423241 | 504 | N | N | 1 | * | 125,126 |
+| contig_7 | 402449 | 578 | N | N | 1 | * | 7,* |
+| contig_132 | 387661 | 624 | N | N | 1 | * | 132 |
+| contig_14 | 351124 | 546 | N | N | 1 | * | 14 |
+| contig_62 | 304909 | 572 | N | N | 1 | * | 62,64 |
+| contig_58 | 255401 | 590 | N | N | 1 | * | 58 |
+| contig_104 | 229580 | 582 | N | N | 1 | * | 104,107,-108,107,-108,107 |
+| contig_4 | 115341 | 570 | N | N | 1 | * | 4 |
+| contig_37 | 104708 | 589 | Y | N | 1 | * | 37 |
+| contig_133 | 98649 | 628 | N | N | 1 | * | -98,99,-138,-98,99,-138,-98,133 |
+| contig_55 | 97053 | 297 | N | N | 1 | * | 126,129,55,* |
+| contig_137 | 89469 | 624 | N | N | 1 | * | 137 |
+| contig_32 | 87042 | 275 | N | N | 1 | * | *,32,-34 |
+| contig_79 | 64772 | 164 | N | N | 1 | * | *,79,* |
+| contig_88 | 59236 | 295 | N | N | 1 | * | 88 |
+| contig_16 | 54334 | 390 | N | N | 1 | * | 16 |
+| contig_100 | 51504 | 314 | N | N | 1 | * | 100,138,-99,98,138,-99,98,138 |
+| contig_126 | 49605 | 452 | N | Y |
 
-#### 1.2 Top 5 Largest Contigs
-The bulk of the assembly is contained within a few massive contigs:
-
-Table 2. Statistics of largest contigs.
-| Contig Name | Length (bp) | Coverage | Circular |
-| :--- | :--- | :--- | :---: |
-| `contig_9` | 2,922,085 | 588x | N |
-| `contig_92` | 2,296,776 | 610x | N |
-| `contig_113` | 1,854,480 | 574x | N |
-| `contig_26` | 1,724,286 | 590x | N |
-| `contig_38` | 1,265,633 | 598x | N |
 
 #### 1.3 Discussion
-The coverage of the primary contigs is very high, approximately 590x, which is indicating high confidence in the overlap graph. The number of contigs is relatively good for a plant genome as the moss Niphotrichum japonicum contains 34.74% of repeat sequences. (SKRIV MER?) `contig_37` (104,708 bp) successfully assembled into a closed circular loop, likely representing an organelle genome (mitochondria/chloroplast) captured during sequencing.
-
+The initial Flye assembly resolved the Nanopore reads into 60 contigs. The coverage of these primary contigs is high, approximately 400x, which is indicating high confidence in the overlap graph. Graph analysis reveals that the fragmentation of the main chromosome is could be a result of 18 small, repetitive nodes that Flye was unable to bridge. The number of contigs is relatively good for a plant genome as the moss Niphotrichum japonicum contains 34.74% of repeat sequences. (SKRIV MER?) Additionally, the assembler also successfully generated a single, non-repetitive circular contig (contig_37 at 104.7 kb), likely representing an organelle genome (mitochondria/chloroplast) captured during sequencing.
