@@ -7,7 +7,7 @@ The polishing was performed with Pilon software to improve the Flye draft assemb
 
 ### 2. Assembly Evaluation
 
-## 2.1 Comparing Pre- and Post Polishing with QUAST
+#### 2.1 Comparing Pre- and Post Polishing with QUAST
 To determine if the polishing step structurally improved the assembly, we compared the pre-polished and post-polished fasta files using QUAST. The statistics of this analysis can be seen in Table 1 below.
 
 Table 1. Summary of QUAST statistics, comparing the initial Flye assembly to assembly post polishing.
