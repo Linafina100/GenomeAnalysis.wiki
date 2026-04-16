@@ -2,7 +2,7 @@
 
 Genome assembly of chromosome 3 was performed using long-read Nanopore sequencing data. The assembly was performed with Flye, a de-novo genome assembler for long reads which can be used on any genome. It can handle noisy long-read data and produce contiguous assemblies, which is suitable when handling Nanopore reads. Raw Nanopore reads were provided in FASTQ format and could therefore be used directly as input without additional trimming. Assembly was executed using the --nano-raw option, which is optimized for raw Nanopore reads. The analysis was run on the UPPMAX cluster using 16 CPU cores and 64 GB of memory, with a maximum runtime of 5 hours.
 
-Flye performs multiple internal steps, including read error correction, construction of a repeat overlap graph, contig generation, and an initial polishing step based on the input reads. The final assembled genome was obtained as assembly.fasta and used for polishing and analysis.
+Flye performs multiple internal steps, including read error correction, construction of a overlap graph, contig generation, and an initial polishing step based on the input reads. The final assembled genome was obtained as assembly.fasta and used for polishing and analysis.
 
 #### 1.1 Initial Assembly Statistics
 
