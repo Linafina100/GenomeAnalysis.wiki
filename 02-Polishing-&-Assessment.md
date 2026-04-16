@@ -26,4 +26,4 @@ To assess the biological quality and gene completeness of our polished Chromosom
 **Results:**
 `C:9.4%[S:9.0%,D:0.4%],F:0.4%,M:90.1%,n:1614,E:3.9%`
 
-While a score of 90.1% Missing (M) is the expected biological result for this specific analysis. The `embryophyta` database checks for universal core genes that belong to an *entire* plant genome. Because we are exclusively analyzing Chromosome 3, the vast majority of those 1,614 core genes are physically located on other chromosomes. Therefore, finding 152 complete core genes densely packed onto a single 17Mb chromosome indicates a high-quality, gene-rich assembly that is ready for structural annotation.
+A score of 90.1% Missing (M) is the expected biological result for this specific analysis because the `embryophyta` database checks for universal core genes that belong to an entire plant genome. Because we are only analyzing Chromosome 3, a majority of those 1,614 core genes could be located on other chromosomes. Therefore, finding 152 complete core genes densely packed onto a single 17Mb chromosome indicates a high-quality, gene-rich assembly that is ready for structural annotation.
