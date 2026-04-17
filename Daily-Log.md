@@ -20,4 +20,6 @@ These results confirm very high read quality and minimal data loss during trimmi
 
 14/04-26: Created script for polishing. Ran polishing.
 
-15/04-26: Evaluated assembly with Quast and BUSCO and masked repetitive sequences with DNAMasker. Worked on wiki.
+15/04-26: Evaluated assembly with Quast and BUSCO and masked repetitive sequences with DNAMasker. Worked on wiki. Realised I've been following the wrong manual on the studium start page. Planned for bigger bottleneck when doing braker3 due to only using one core. Jobs could not be run during this day because of resource limitations. Continued to write on wiki. 
+
+16/04-26: Wrote braker script as pipeline with mapping. Ran script over the weekend. 
