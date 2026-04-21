@@ -22,4 +22,8 @@ These results confirm very high read quality and minimal data loss during trimmi
 
 15/04-26: Evaluated assembly with Quast and BUSCO and masked repetitive sequences with DNAMasker. Worked on wiki. Realised I've been following the wrong manual on the studium start page. Planned for bigger bottleneck when doing braker3 due to only using one core. Jobs could not be run during this day because of resource limitations. Continued to write on wiki. 
 
-16/04-26: Wrote braker script as pipeline with mapping. Ran script over the weekend. 
+16/04-26: Wrote braker script stacked with mapping. Ran script over the weekend. 
+
+20/04-26: Mapping was sucessful but braker failed because if path being outside of the container. Need help tomorrow in the lab session.
+
+21/04-26: Braker kept on failing because of species not correctly configured. Ran correctly with species but then failed because of GeneMark which was not setup correctly. Then braker failed because of Gene prediction using BRAKER was limited by the reduced genomic scope (chromosome 3 only), resulting in insufficient gene models for reliable AUGUSTUS training. This required relaxing training parameters or skipping optimization, highlighting the dependency of ab initio gene prediction on sufficient genomic context and evidence density
