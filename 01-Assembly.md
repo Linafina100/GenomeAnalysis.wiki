@@ -8,7 +8,7 @@ Flye performs multiple internal steps. During the read alignment stage, Flye map
 
 The assembler outputs from Flye provide important information about the quality and structure of the genome assembly. The assembler gives one statistics output with information such as contig lengths, coverage, and total assembly size, which help assess completeness and continuity of the assembly, see Table 1. The assembly graph (.gfa files) visualizes how contigs are connected and can reveal unresolved repeats or structural ambiguities, see Figure 1. Additionally, log files report parameters used, read coverage, and progress of each assembly step, which are useful for troubleshooting and reproducibility.
 
-![Assembly Graph from Flye](figures/flye/Flye_Graph.png)
+![Assembly Graph from Flye](https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/Flye/Flye_Graph.png)
 
 *Figure 1. Assembly graph visualizing how contigs are connected, revealing structural ambiguities and repeats.*
 
@@ -45,8 +45,5 @@ Table 1. Results from initial Flye assembly.
 
 
 #### 1.3 Discussion
-The initial Flye assembly resolved the Nanopore reads into 60 contigs. The average coverage of these primary contigs is high, approximately 400x, which is indicating high confidence in the overlap graph. 
-
-
-
-Graph analysis reveals that the fragmentation of the main chromosome is could be a result of 18 small, repetitive nodes that Flye was unable to bridge. These shorter contigs also have lower coverage while the longer contigs exhibit very high coverage. The number of contigs is relatively good for a plant genome as the moss Niphotrichum japonicum contains 34.74% of repeat sequences. (SKRIV MER?) Additionally, the assembler also successfully generated a single, non-repetitive circular contig (contig_37 at 104.7 kb), likely representing an organelle genome (mitochondria/chloroplast) captured during sequencing.
+The initial Flye assembly resolved the Nanopore reads into 60 contigs. The average coverage of these primary contigs is high, approximately 400x, which is indicating high confidence in the overlap graph. Figure 1 reveals that the fragmentation of the main chromosome is could be a result of small, repetitive nodes that Flye was unable to bridge. There are several long continuous paths representing the confidently assembled chromosomal sequences. However, these main paths many times converge into complex, looping structures. These tangles visually represent repetitive elements where the assembler could not resolve a single clear path. Furthermore, the graph shows a distinct baseline of small, disconnected nodes, visually representing the orphaned, low-coverage fragments that failed to anchor to the main assembly backbone.
+However, the number of contigs is relatively good for a plant genome as the moss Niphotrichum japonicum contains 34.74% of repeat sequences. Additionally, the assembler also successfully generated a single, non-repetitive circular contig (contig_37 at 104.7 kb), likely representing an organelle genome (mitochondria/chloroplast) captured during sequencing.
