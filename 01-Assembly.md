@@ -10,7 +10,7 @@ The assembler outputs from Flye provide important information about the quality 
 
 ![Assembly Graph from Flye](https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/Flye/Flye_Graph.png)
 
-*Figure 1. Assembly graph visualizing how contigs are connected, revealing structural ambiguities and repeats.*
+Figure 1. Assembly graph visualizing how contigs are connected, revealing structural ambiguities and repeats.
 
 Table 1. Results from initial Flye assembly.
 | seq_name | length | cov. | circ. | repeat | mult. | alt_group | graph_path |
