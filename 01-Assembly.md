@@ -6,7 +6,11 @@ Flye performs multiple internal steps. During the read alignment stage, Flye map
 
 #### 1.1 Initial Assembly Statistics
 
-The assembler outputs from Flye provide important information about the quality and structure of the genome assembly. The assembler gives one statistics output with information such as contig lengths, coverage, and total assembly size, which help assess completeness and continuity of the assembly. The assembly graph (.gfa files) visualizes how contigs are connected and can reveal unresolved repeats or structural ambiguities (FÖRSÖK LÖS). Additionally, log files report parameters used, read coverage, and progress of each assembly step, which are useful for troubleshooting and reproducibility. Table 1. shows the results from the assembly_info.txt file which contains a summary of the statistics of the assembly.
+The assembler outputs from Flye provide important information about the quality and structure of the genome assembly. The assembler gives one statistics output with information such as contig lengths, coverage, and total assembly size, which help assess completeness and continuity of the assembly, see Table 1. The assembly graph (.gfa files) visualizes how contigs are connected and can reveal unresolved repeats or structural ambiguities, see Figure 1. Additionally, log files report parameters used, read coverage, and progress of each assembly step, which are useful for troubleshooting and reproducibility.
+
+![Assembly Graph from Flye](figures/flye/Flye_Graph.png)
+
+*Figure 1. Assembly graph visualizing how contigs are connected, revealing structural ambiguities and repeats.*
 
 Table 1. Results from initial Flye assembly.
 | seq_name | length | cov. | circ. | repeat | mult. | alt_group | graph_path |
