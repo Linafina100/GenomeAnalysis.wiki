@@ -14,7 +14,7 @@ Table 1. Summary of QUAST statistics, comparing the initial Flye assembly to ass
 
 <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/QUAST/Summary_table.png" width="500">
 
-The total length increased by roughly 20 kb, indicating that Pilon successfully filled in missing deletions. The L50 remained stable, meaning the polishing process did not break the contigs apart but it not extend them either. Because we are only assembling chromosome 3, it is hard to compare these numbers to the article where the whole-genome was assembled. The GC-content of 41.96 % of consistent with the GC-content of the whole-genome anlysis of 41.86 %. 
+The total length increased by roughly 20 kb, indicating that Pilon successfully filled in missing deletions. The L50 remained stable, meaning the polishing process did not break the contigs apart but it not extend them either. Because we are only assembling chromosome 3, it is hard to compare these numbers to the reference assembly where the whole-genome was assembled. The GC-content of 41.96 % of consistent with the GC-content of the whole-genome anlysis of 41.86 %. 
 
 <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/QUAST/Plot_Cum_Length.png" width="700">
 
