@@ -14,6 +14,16 @@ In this part, RepeatMasker was used to screen the polished Chromosome 3 assembly
 
 ### 2. Mapping
 
+Table 1. Summary of RNA-seq Mapping to Draft Assembly (Chromosome 3)
+
+| Mapping Metric | Result | Biological Interpretation |
+| :--- | :--- | :--- |
+| **Total Input Reads** | 132,702,385 | Total RNA-seq reads sequenced from the entire moss plant. |
+| **Uniquely Mapped Reads** | 10,577,067 | Reads that aligned to exactly one location on our draft assembly. |
+| **Uniquely Mapped %** | **7.97%** | Successful target rate; aligns with Chromosome 3 representing ~9% of the full genome. |
+| **Unmapped Reads %** | ~91.3% | Expected unmapped reads originating from the 13 unassembled chromosomes. |
+| **Biological Replicates** | 1 (Pooled) | All replicate time points were concatenated prior to mapping, precluding replicate comparison. |
+
 ### 3. Structural Annotation
 Structural annotation of the repeat-masked N. japonicum genome assembly was performed using the BRAKER3 pipeline via a Singularity container. Both transcriptomic and homologous protein data was integrated into the pipeline to ensure high accuracy. First, paired-end RNA-Seq reads from control and heat-treated samples were mapped to the masked genome to provide empirical evidence for splice sites. This mapping was performed using STAR (v2.7.11b), and the resulting alignments were coordinate-sorted and converted into a BAM file using SAMtools (v1.22.1) to optimize downstream processing. These transcriptomic reads were then used to automatically train GeneMark-ETP and AUGUSTUS. The pipeline was executed with the --softmasking parameter to ensure repetitive elements were properly handled during gene prediction, and a unique species identifier (--species=XXX SKRIV SEN) was defined to store to the AUGUSTUS training parameters.
 
