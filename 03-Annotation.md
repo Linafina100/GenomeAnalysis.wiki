@@ -69,4 +69,6 @@ A total of 3296 genes and 3792 transcripts were predicted on chromosome 3. The h
 
 The number of predicted genes is reasonable given that the analysis is limited to a single chromosome, rather than the full genome. However, gene predictions may still be influenced by the relatively low RNA-seq mapping rate (~8%), which limits the amount of transcriptional evidence available for annotation.
 
-Overall, the results indicate that the combination of RNA-seq data and ab initio prediction enabled the identification of biologically plausible gene models, although some genes may be missing or fragmented due to limited coverage of chromosome-specific expression
+Overall, the results indicate that the combination of RNA-seq data and ab initio prediction enabled the identification of biologically plausible gene models, although some genes may be missing or fragmented due to limited coverage of chromosome-specific expression.
+
+### 4. Functional Annotation
