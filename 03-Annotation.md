@@ -14,15 +14,42 @@ In this part, RepeatMasker was used to screen the polished Chromosome 3 assembly
 
 ### 2. Mapping
 
-Table 1. Summary of RNA-seq Mapping to Draft Assembly (Chromosome 3)
+RNA-seq reads were aligned to the repeat-masked chromosome 3 assembly to provide transcriptional evidence for gene prediction with BRAKER3. Read alignment was performed using STAR. First, a genome index was generated from the repeat-masked assembly. This indexing step enables efficient alignment by organizing the genome into searchable data structures. Paired-end RNA-seq reads from both control and heat-treated samples (six samples in total) were then mapped to the indexed genome. The input reads were provided in compressed FASTQ format and decompressed on-the-fly using zcat. The output was generated as a coordinate-sorted BAM file using the --outSAMtype BAM SortedByCoordinate option. The resulting alignment file (mapped_RNA_Aligned.sortedByCoord.out.bam) contains splice-aware mappings of RNA-seq reads and was used as input evidence for downstream gene prediction.
 
-| Mapping Metric | Result | Biological Interpretation |
-| :--- | :--- | :--- |
-| **Total Input Reads** | 132,702,385 | Total RNA-seq reads sequenced from the entire moss plant. |
-| **Uniquely Mapped Reads** | 10,577,067 | Reads that aligned to exactly one location on our draft assembly. |
-| **Uniquely Mapped %** | 7.97% | Successful target rate; aligns with Chromosome 3 representing ~9% of the full genome. |
-| **Unmapped Reads %** | ~91.3% | Expected unmapped reads originating from the 13 unassembled chromosomes. |
-| **Biological Replicates** | 1 (Pooled) | All replicate time points were concatenated prior to mapping, precluding replicate comparison. |
+Table 1. Summary of RNA-seq mapping to the chromosome 3 assembly.
+
+| Metric | Value |
+| :--- | :--- |
+| **Number of input reads** | 132702385 |
+| **Average input read length** | 300 |
+| **Uniquely mapped reads number** | 10577067 |
+| **Uniquely mapped reads %** | 7.97% |
+| **Average mapped length** | 297.88 |
+| **Number of splices: Total** | 6977343 |
+| **Number of splices: Annotated (sjdb)** | 0 |
+| **Number of splices: GT/AG** | 6909035 |
+| **Number of splices: GC/AG** | 42368 |
+| **Number of splices: AT/AC** | 4946 |
+| **Number of splices: Non-canonical** | 20994 |
+| **Mismatch rate per base, %** | 0.32% |
+| **Deletion rate per base** | 0.01% |
+| **Deletion average length** | 1.53 |
+| **Insertion rate per base** | 0.01% |
+| **Insertion average length** | 1.62 |
+| **Number of reads mapped to multiple loci** | 899126 |
+| **% of reads mapped to multiple loci** | 0.68% |
+| **Number of reads mapped to too many loci** | 24146 |
+| **% of reads mapped to too many loci** | 0.02% |
+| **Number of reads unmapped: too many mismatches** | 0 |
+| **% of reads unmapped: too many mismatches** | 0.00% |
+| **Number of reads unmapped: too short** | 121163750 |
+| **% of reads unmapped: too short** | 91.30% |
+| **Number of reads unmapped: other** | 38296 |
+| **% of reads unmapped: other** | 0.03% |
+| **Number of chimeric reads** | 0 |
+| **% of chimeric reads** | 0.00% |
+
+Only 7.97% of reads mapped uniquely, which is expected since RNA-seq data from the whole genome was aligned to chromosome 3 only. Most reads (91.30%) were classified as unmapped by STAR, reflecting lack of matching regions rather than poor quality. The mapped reads show high quality, with a low mismatch rate (0.32%) and predominantly canonical splice junctions (GT/AG), supporting biologically meaningful alignments. The large number of detected splice sites provides useful evidence for gene structure prediction with BRAKER3. Overall, despite the low mapping rate, the alignment quality is high and suitable for annotation.
 
 ### 3. Structural Annotation
 Structural annotation of the repeat-masked N. japonicum genome assembly was performed using the BRAKER3 pipeline via a Singularity container. Both transcriptomic and homologous protein data was integrated into the pipeline to ensure high accuracy. First, paired-end RNA-Seq reads from control and heat-treated samples were mapped to the masked genome to provide empirical evidence for splice sites. This mapping was performed using STAR (v2.7.11b), and the resulting alignments were coordinate-sorted and converted into a BAM file using SAMtools (v1.22.1) to optimize downstream processing. These transcriptomic reads were then used to automatically train GeneMark-ETP and AUGUSTUS. The pipeline was executed with the --softmasking parameter to ensure repetitive elements were properly handled during gene prediction, and a unique species identifier (--species=XXX SKRIV SEN) was defined to store to the AUGUSTUS training parameters.
