@@ -57,3 +57,16 @@ Structural annotation of the repeat-masked N. japonicum genome assembly was perf
 When using BRAKER3 with RNA-seq data only, the software predicts protein-coding genes, including features such as exons, introns, splice sites, start and stop codons, and complete gene structures. These predictions are guided by RNA-seq alignments, which provide evidence of transcription and exon–intron boundaries.
 
 Features that are directly supported by RNA-seq data, such as exon–intron boundaries and splice sites, are generally more reliable because they are based on actual transcription evidence. In contrast, predictions of full gene models, untranslated regions (UTRs), or lowly expressed genes may be less reliable, as they depend on coverage and expression levels in the RNA-seq data. Therefore, highly expressed genes with strong read support can be trusted more than genes with weak or no RNA evidence.
+
+**Table 2. Summary of predicted gene models.**
+
+| Feature | Count |
+| :--- | :--- |
+| Genes | 3296 |
+| Transcripts | 3792 |
+
+A total of 3296 genes and 3792 transcripts were predicted on chromosome 3. The higher number of transcripts compared to genes indicates the presence of alternative splicing, where a single gene can produce multiple transcript isoforms. This is expected in eukaryotic genomes and suggests that the RNA-seq data provided sufficient evidence for identifying exon–intron structures.
+
+The number of predicted genes is reasonable given that the analysis is limited to a single chromosome, rather than the full genome. However, gene predictions may still be influenced by the relatively low RNA-seq mapping rate (~8%), which limits the amount of transcriptional evidence available for annotation.
+
+Overall, the results indicate that the combination of RNA-seq data and ab initio prediction enabled the identification of biologically plausible gene models, although some genes may be missing or fragmented due to limited coverage of chromosome-specific expression
