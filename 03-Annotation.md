@@ -20,7 +20,7 @@ Table 1. Summary of RNA-seq Mapping to Draft Assembly (Chromosome 3)
 | :--- | :--- | :--- |
 | **Total Input Reads** | 132,702,385 | Total RNA-seq reads sequenced from the entire moss plant. |
 | **Uniquely Mapped Reads** | 10,577,067 | Reads that aligned to exactly one location on our draft assembly. |
-| **Uniquely Mapped %** | **7.97%** | Successful target rate; aligns with Chromosome 3 representing ~9% of the full genome. |
+| **Uniquely Mapped %** | 7.97% | Successful target rate; aligns with Chromosome 3 representing ~9% of the full genome. |
 | **Unmapped Reads %** | ~91.3% | Expected unmapped reads originating from the 13 unassembled chromosomes. |
 | **Biological Replicates** | 1 (Pooled) | All replicate time points were concatenated prior to mapping, precluding replicate comparison. |
 
