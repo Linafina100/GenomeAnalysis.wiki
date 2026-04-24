@@ -26,4 +26,8 @@ These results confirm very high read quality and minimal data loss during trimmi
 
 20/04-26: Mapping was sucessful but braker failed because if path being outside of the container. Need help tomorrow in the lab session.
 
-21/04-26: Braker kept on failing because of species not correctly configured. Ran correctly with species but then failed because of GeneMark which was not setup correctly. Then braker failed because of Gene prediction using BRAKER was limited by the reduced genomic scope (chromosome 3 only), resulting in insufficient gene models for reliable AUGUSTUS training. This required relaxing training parameters or skipping optimization, highlighting the dependency of ab initio gene prediction on sufficient genomic context and evidence density
+21/04-26: Braker kept on failing because of species not correctly configured. Ran correctly with species but then failed because of GeneMark which was not setup correctly. Then braker failed because of Gene prediction using BRAKER was limited by the reduced genomic scope (chromosome 3 only), resulting in insufficient gene models for reliable AUGUSTUS training. This required relaxing training parameters or skipping optimization, highlighting the dependency of ab initio gene prediction on sufficient genomic context and evidence density.
+
+23/04-26: Braker was run again with min contigs and succeeded. Wiki updated for annotation. Answered questions 1-14 for grade 4.
+
+24/04-26: Created eggnog script, put to queue. Trouble to find database but it was found on the rackham server. Updated wiki for annotation mapping and braker. Created log script to see braker results for wiki analysis. 
