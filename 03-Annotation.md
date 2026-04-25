@@ -74,3 +74,12 @@ Overall, the results indicate that the combination of RNA-seq data and ab initio
 ### 4. Functional Annotation
 
 Functional annotation of predicted protein sequences was performed using eggNOG-mapper. The input consisted of protein sequences (braker.aa) generated from the structural annotation step with BRAKER3. The eggNOG database was used as a reference for orthology-based functional annotation. The tool assigns presumed functions to proteins based on sequence similarity to orthologous groups, to predict gene ontology (GO) terms, functional categories, and metabolic pathways. The command emapper.py was run with protein input type. The --data_dir parameter was specified to point to the locally installed eggNOG database on the system. This step provides functional insights into the predicted genes on chromosome 3 to interpret biological processes, including potential roles in heat stress response.
+
+**Table 3. Summary of Functional Annotation (eggNOG-mapper)**
+
+| Feature | Count |
+| :--- | :--- |
+| Total Transcripts Input | 3792 |
+| Transcripts with Functional Hits | 2025 |
+| Transcripts with GO Terms | 899 |
+| Transcripts with Descriptions | 1861 |
