@@ -55,26 +55,22 @@ To inspect the quality of the alignments and the relationship between read cover
 
 <table>
   <tr>
-    <td align="center" width="30%"><img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/IGV/g810.png?raw=true" alt="Coverage of gene g810.t1" width="60%"/></td>
-    <td align="center" width="30%"><img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/IGV/g822.png?raw=true" alt="Coverage of gene g822.t1" width="60%"/></td>
+    <td align="center" width="50%"><img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/IGV/g810.png?raw=true" alt="Coverage of gene g810.t1" width="90%"/></td>
+    <td align="center" width="50%"><img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/IGV/g822.png?raw=true" alt="Coverage of gene g822.t1" width="90%"/></td>
   </tr>
   <tr>
     <td align="center"><b>Figure 1A:</b> Read coverage and splice junctions mapped across the exons of gene <i>g810.t1</i>.</td>
     <td align="center"><b>Figure 1B:</b> Read coverage and splice junctions mapped across the exons of gene <i>g822.t1</i>.</td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><br><img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/IGV/Intergenetic.png?raw=true" alt="Lack of coverage in intergenic regions" width="60%"/></td>
+    <td align="center" colspan="2"><br><img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/IGV/Intergenetic.png?raw=true" alt="Lack of coverage in intergenic regions" width="50%"/></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><b>Figure 1C:</b> An isolated highly expressed gene demonstrates that read coverage drops completely to zero in the surrounding intergenic regions. This confirms the absence of non-coding RNA or genomic DNA contamination.</td>
+    <td align="center" colspan="2"><b>Figure 1C:</b> Read coverage drops completely to zero in the intergenic regions. </td>
   </tr>
-</table>
+</table> 
 
-As seen in Figure 1 above, the read coverage across the genome is very uneven. Because RNA-reads are mature RNA, they only map to coding parts of the chromosome 3 sequence. This is represented by
-
-
-
-Because RNA-sequencing targets mature mRNA, the reads pile up almost exclusively into massive peaks over the coding exons (represented by the blue blocks in the annotation track). On the other hand, the coverage drops to near zero over intronic and intergenic regions, as these were spliced out or not transcribed. The varying heights of these coverage peaks across different genes represents differences in biological expression levels. Additionally, the curved lines connect the exons and jump over the empty spaces, giving us visual proof that the introns were spliced out.
+In Figure 1, the read coverage across the genome is highly uneven. Since RNA-seq reads come from mature mRNA, they map to coding regions (exons) of the chromosome 3 sequence, which are shown as blue blocks in the annotation track. As a result, intergenic regions display little to no coverage (Figure 1C), and intronic regions are largely absent due to splicing (Figure 1A–B). The varying heights of the coverage peaks across genes reflect differences in gene expression levels, where highly expressed genes show higher read depth. The curved lines between exons show splice junctions, meaning the introns have been removed from the RNA. These patterns are consistent across the different replicate tracks in the figure, where similar coverage profiles and splice junctions are observed. This indicates that no major differences are present between replicates and that the mapping results are reproducible.
 
 
 ### 3. Structural Annotation
