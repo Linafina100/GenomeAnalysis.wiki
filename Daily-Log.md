@@ -31,3 +31,5 @@ These results confirm very high read quality and minimal data loss during trimmi
 23/04-26: Braker was run again with min contigs and succeeded. Wiki updated for annotation. Answered questions 1-14 for grade 4.
 
 24/04-26: Created eggnog script, put to queue. Trouble to find database but it was found on the rackham server. Updated wiki for annotation mapping and braker. Created log script to see braker results for wiki analysis. 
+
+26/04-26: Inspected reads on IGV, wrote analyse on wiki and answered questions on mapping and annotation. Saw that i need to do individual mapping for Dseq2 so wrote a script which does not merge the mapped bam files but keeps the samples.
