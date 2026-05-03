@@ -35,3 +35,5 @@ These results confirm very high read quality and minimal data loss during trimmi
 26/04-26: Inspected reads on IGV, wrote analyse on wiki and answered questions on mapping and annotation. Saw that i need to do individual mapping for Dseq2 so wrote a script which does not merge the mapped bam files but keeps the samples.
 
 27/04-26: Wrote script for feature count. Redid last 2 samples of individual star because time ran out, simply changed samples in the same script.
+
+3/05-26: Tried running featurecount but uppmax is down. Prepared R-script for Dseq. Looked at fastqc for whole genome, looked fine no need to trim. Did fastqc script for HiC data. Prepared script for getorganelle.
