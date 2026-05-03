@@ -1,0 +1,1 @@
+Ran FastQC on raw whole-genome reads prior to chloroplast assembly. Because Phred scores remained >34 and adapter content was 0%, I bypassed the Trimmomatic step to conserve project compute hours.
