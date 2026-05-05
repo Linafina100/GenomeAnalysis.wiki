@@ -40,3 +40,9 @@ To identify the primary drivers of this stress response, we analyzed the top 20 
   <br>
   <em><b>Figure 2:</b> Heatmap of the top 20 most significantly differentially expressed genes.</em>
 </p>
+
+
+
+
+
+skriv om det bara verkar va 12 timmar, jag har normaliserat inte dom
