@@ -21,7 +21,7 @@ When the amount of reads mapped against each gene is counted, gene expression ca
 
 ### 1. Global Transcriptomic Response to Heat Stress
 
-Figure 1 clearly shows that tehre is a difference in gene expression when the organism is put under heat stress. The PCA plot clearly seperates the heat treated samples from the control samples, see Figure 1a. In Figure 1b, it is clear that large amount of genes are significantly up- or down-regulated. However, there are genes that have a large fold change but with very low statistical significance. There are also a lot of genes that seem to vary a lot in both treated and control samples, coloured in grey. In the article, there is no volcano plot to compare the signifance of the differential expression to. 
+Figure 1 clearly shows that tehre is a difference in gene expression when the organism is put under heat stress. The PCA plot, Figure 1a, shows a clear separation between control and heat-treated samples along PC1, indicating that heat treatment is the main cause of variation in the dataset. Replicates within each condition cluster closely, suggesting good reproducibility, although one control sample deviates slightly along PC2. Overall, the results indicate a strong and consistent transcriptional response to heat treatment. In Figure 1b, it is clear that large amount of genes are significantly up- or down-regulated. However, there are genes that have a large fold change but with very low statistical significance. There are also a lot of genes that seem to vary a lot in both treated and control samples, coloured in grey. In the article, there is no volcano plot to compare the signifance of the differential expression to. 
 
 
 <p align="center">
