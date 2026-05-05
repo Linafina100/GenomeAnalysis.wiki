@@ -17,4 +17,8 @@ The relatively high assignment rate (~65–69%) indicates that the majority of m
 
 ### 2. DEseq
 
+When the amount of reads mapped against each gene is counted, gene expression can be compared. The difference in mapped RNA reads were determined by the R package Dseq which estimates the varaince-mean dependence in the counted reads against gene features under different conditions. This can then be used to test for differential expression under these varying conditions. 
+
+
+
 https://github.com/Linafina100/GenomeAnalysis/blob/main/analyses/06_expression/Dseq/DESeq2_PCA_Plot.pdf
