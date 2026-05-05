@@ -19,7 +19,7 @@ The relatively high assignment rate (~65–69%) indicates that the majority of m
 
 When the amount of reads mapped against each gene is counted, gene expression can be compared. The difference in mapped RNA reads were determined by the R package Dseq which estimates the varaince-mean dependence in the counted reads against gene features under different conditions. This can then be used to test for differential expression under these varying conditions. 
 
-### 1. Global Transcriptomic Response to Heat Stress
+#### 2.1 Transcriptomic Response to Heat Stress
 
 Figure 1 clearly shows that tehre is a difference in gene expression when the organism is put under heat stress. The PCA plot, Figure 1a, shows a clear separation between control and heat-treated samples along PC1, indicating that heat treatment is the main cause of variation in the dataset. Replicates within each condition cluster closely, suggesting good reproducibility, although one control sample deviates slightly along PC2. Overall, the results indicate a strong and consistent transcriptional response to heat treatment. In Figure 1b, it is clear that large amount of genes are significantly up- or down-regulated. However, there are genes that have a large fold change but with very low statistical significance. There are also a lot of genes that seem to vary a lot in both treated and control samples, coloured in grey. In the article, there is no volcano plot to compare the signifance of the differential expression to. 
 
@@ -31,7 +31,7 @@ Figure 1 clearly shows that tehre is a difference in gene expression when the or
   <em><b>Figure 1:</b> <b>(a)</b> PCA plot showing difference in expression between conditions. <b>(b)</b> Volcano plot highlighting significantly up-regulated (red) and down-regulated (blue) genes.</em>
 </p>
 
-### 2. Top Differentially Expressed Genes
+#### 2.2 Top Differentially Expressed Genes
 
 To identify the primary drivers of this stress response, we analyzed the top 20 most significantly differentially expressed genes. Figure 2 illustrates the stark contrast in expression profiles between the Heat and Control conditions for these specific targets.
 
