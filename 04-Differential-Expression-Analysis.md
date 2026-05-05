@@ -19,6 +19,24 @@ The relatively high assignment rate (~65–69%) indicates that the majority of m
 
 When the amount of reads mapped against each gene is counted, gene expression can be compared. The difference in mapped RNA reads were determined by the R package Dseq which estimates the varaince-mean dependence in the counted reads against gene features under different conditions. This can then be used to test for differential expression under these varying conditions. 
 
+### 1. Global Transcriptomic Response to Heat Stress
+
+Figure 1 clearly shows that tehre is a difference in gene expression when the organism is put under heat stress. The PCA plot clearly seperates the heat treated samples from the control samples, see Figure 1a. In Figure 1b, it is clear that large amount of genes are significantly up- or down-regulated. However, there are genes that have a large fold change but with very low statistical significance. There are also a lot of genes that seem to vary a lot in both treated and control samples, coloured in grey. 
 
 
-https://github.com/Linafina100/GenomeAnalysis/blob/main/analyses/06_expression/Dseq/DESeq2_PCA_Plot.pdf
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/DESeq/DESeq2_PCA_Plot.png" width="48%" title="PCA Plot">
+  <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/DESeq/DESeq2_Volcano_Plot.png" width="48%" title="Volcano Plot">
+  <br>
+  <em><b>Figure 1:</b> <b>(a)</b> PCA plot showing difference in expression between conditions. <b>(b)</b> Volcano plot highlighting significantly up-regulated (red) and down-regulated (blue) genes.</em>
+</p>
+
+### 2. Top Differentially Expressed Genes
+
+To identify the primary drivers of this stress response, we analyzed the top 20 most significantly differentially expressed genes. Figure 2 illustrates the stark contrast in expression profiles between the Heat and Control conditions for these specific targets.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/DESeq/DESeq2_Heatmap.png" width="50%" title="Top 20 Genes Heatmap">
+  <br>
+  <em><b>Figure 2:</b> Heatmap of the top 20 most significantly differentially expressed genes.</em>
+</p>
