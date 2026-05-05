@@ -15,5 +15,6 @@ Full results can be seen in code repository. No reads were discarded due to low 
 
 The relatively high assignment rate (~65–69%) indicates that the majority of mapped reads overlap annotated gene regions, supporting the quality of both the RNA-seq data and the BRAKER3 annotation. The consistency across biological replicates further suggests reliable and reproducible quantification. The presence of multi-mapping reads is expected, particularly in repetitive regions or gene families with similar sequences. These reads are excluded from counting to avoid inflating expression estimates. Similarly, reads assigned to “no features” likely represent transcription from unannotated regions or incomplete gene models, which is expected given that the analysis is limited to a single chromosome and relies on predicted annotations. Overall, the results demonstrate that the dataset is suitable for downstream differential expression analysis. However, some genes may still be underrepresented due to incomplete annotation or low expression levels under the sampled conditions.
 
-### 2. Dseq
+### 2. DEseq
 
+https://github.com/Linafina100/GenomeAnalysis/blob/main/analyses/06_expression/Dseq/DESeq2_PCA_Plot.pdf
