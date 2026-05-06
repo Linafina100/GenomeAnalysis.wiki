@@ -14,9 +14,9 @@ A proportion of reads were not assigned to genes, primarily due to:
 Full results can be seen in code repository. No reads were discarded due to low mapping quality, duplication, or fragment issues, suggesting overall high-quality alignments.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/DESeq/Histogram_Read_Counts_LightBlue.png" width="50%" title="Top 20 Genes Heatmap">
+  <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/DESeq/Histogram_Read_Counts_LightBlue.png" width="70%" title="Read Count Histogram">
   <br>
-  <em><b>Figure 2:</b> Histogram of gene counts. </em>
+  <em><b>Figure 1: Read count distribution per gene.</b> Log10-scaled distribution of total gene counts across all Control and Heat samples, both including (left) and excluding (right) zero-count genes. The dashed line marks the 10-count filtering threshold.</em>
 </p>
 
 
@@ -28,24 +28,24 @@ When the amount of reads mapped against each gene is counted, gene expression ca
 
 #### 2.1 Transcriptomic Response to Heat Stress
 
-Figure 1 clearly shows that tehre is a difference in gene expression when the organism is put under heat stress. The PCA plot, Figure 1a, shows a clear separation between control and heat-treated samples along PC1, indicating that heat treatment is the main cause of variation in the dataset. Replicates within each condition cluster closely, suggesting good reproducibility, although one control sample deviates slightly along PC2. Overall, the results indicate a strong and consistent transcriptional response to heat treatment. In Figure 1b, it is clear that there are a number of genes that are significantly up- or down-regulated. However, there are genes that have a large fold change but with very low statistical significance. There are also a lot of genes that seem to vary a lot in both treated and control samples, coloured in grey. In the article, there is no volcano plot to compare the significance of the differential expression to. 
+Figure 2 clearly shows that tehre is a difference in gene expression when the organism is put under heat stress. The PCA plot, Figure 2a, shows a clear separation between control and heat-treated samples along PC1, indicating that heat treatment is the main cause of variation in the dataset. Replicates within each condition cluster closely, suggesting good reproducibility, although one control sample deviates slightly along PC2. Overall, the results indicate a strong and consistent transcriptional response to heat treatment. In Figure 2b, it is clear that there are a number of genes that are significantly up- or down-regulated. However, there are genes that have a large fold change but with very low statistical significance. There are also a lot of genes that seem to vary a lot in both treated and control samples, coloured in grey. In the article, there is no volcano plot to compare the significance of the differential expression to. 
 
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/DESeq/DESeq2_PCA_Plot.png" width="48%" title="PCA Plot">
   <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/DESeq/DESeq2_Volcano_Plot.png" width="48%" title="Volcano Plot">
   <br>
-  <em><b>Figure 1:</b> <b>(a)</b> PCA plot showing difference in expression between conditions. <b>(b)</b> Volcano plot highlighting significantly up-regulated (red) and down-regulated (blue) genes.</em>
+  <em><b>Figure 2:</b> <b>(a)</b> PCA plot showing difference in expression between conditions. <b>(b)</b> Volcano plot highlighting significantly up-regulated (red) and down-regulated (blue) genes.</em>
 </p>
 
 #### 2.2 Top Differentially Expressed Genes
 
-To identify the primary genes of this stress response, Figure 2 below shows the top 20 genes that have the highest statistical signficance (p-value) of being differently expressed. The figure shows a clear contrast in expression profiles between the Heat and Control conditions for these specific targets. 
+To identify the primary genes of this stress response, Figure 3 below shows the top 20 genes that have the highest statistical signficance (p-value) of being differently expressed. The figure shows a clear contrast in expression profiles between the Heat and Control conditions for these specific targets. 
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/DESeq/DESeq2_Heatmap.png" width="50%" title="Top 20 Genes Heatmap">
   <br>
-  <em><b>Figure 2:</b> Heatmap of the top 20 most significantly differentially expressed genes.</em>
+  <em><b>Figure 3:</b> Heatmap of the top 20 most significantly differentially expressed genes.</em>
 </p>
 
 
