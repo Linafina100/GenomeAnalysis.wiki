@@ -61,3 +61,6 @@ Second, the visualization strategy differs. In this analysis, the focus was on t
 
 Finally, differences in data processing may also contribute. In this analysis, alternative transcript isoforms were filtered out prior to differential expression analysis. This reduces the total read counts per gene and can affect statistical power, leading to differences compared to analyses where isoforms are kept or aggregated at the gene level.
 
+
+GÖR TABELL MED RESULTAT
+
