@@ -25,11 +25,13 @@ Figure 1 shows that a large majority of the genes have zero counts (left). After
 
 ### 2. DEseq
 
-When the amount of reads mapped against each gene is counted, gene expression can be compared. The difference in mapped RNA reads were determined by the R package Dseq which estimates the varaince-mean dependence in the counted reads against gene features under different conditions. This can then be used to test for differential expression under these varying conditions. 
+When the amount of reads mapped against each gene is counted, gene expression can be compared. The difference in mapped RNA reads were determined by the R package Dseq which estimates the variance-mean dependence in the counted reads against gene features under different conditions. This can then be used to test for differential expression under these varying conditions. Using a variance-mean dependence means that the software performs a normalization step automatically. Instead of relying on a single reference gene, this approach uses information from all genes to calculate scaling factors for each sample. This ensures that differences in observed counts reflect true biological variation rather than technical effects. Normalization is essential in RNA-seq analysis to account for differences in sequencing depth and RNA composition between samples. Without normalization, comparisons of gene expression levels would be biased. 
+
+The published article instead uses Transcripts Per Million (TPM) which normalizes for both sequence depth and gene length to compare expression levels of different genes within the same sample. This may contribute to differences between the results in this project and the published findings.
 
 #### 2.1 Transcriptomic Response to Heat Stress
 
-Figure 2 clearly shows that tehre is a difference in gene expression when the organism is put under heat stress. The PCA plot, Figure 2a, shows a clear separation between control and heat-treated samples along PC1, indicating that heat treatment is the main cause of variation in the dataset. Replicates within each condition cluster closely, suggesting good reproducibility, although one control sample deviates slightly along PC2. Overall, the results indicate a strong and consistent transcriptional response to heat treatment. In Figure 2b, it is clear that there are a number of genes that are significantly up- or down-regulated. However, there are genes that have a large fold change but with very low statistical significance. There are also a lot of genes that seem to vary a lot in both treated and control samples, coloured in grey. In the article, there is no volcano plot to compare the significance of the differential expression to. 
+Figure 2 clearly shows that tehre is a difference in gene expression when the organism is put under heat stress. The samples cluster according to biological condition. The PCA plot, Figure 2a, shows a clear separation between control and heat-treated samples along PC1, indicating that heat treatment is the main cause of variation in the dataset. Replicates within each condition cluster closely, suggesting good reproducibility, although one control sample deviates slightly along PC2. Overall, the results indicate a strong and consistent transcriptional response to heat treatment. In Figure 2b, it is clear that there are a number of genes that are significantly up- or down-regulated. However, there are genes that have a large fold change but with very low statistical significance. There are also a lot of genes that seem to vary a lot in both treated and control samples, coloured in grey. In the article, there is no volcano plot to compare the significance of the differential expression to. 
 
 
 <p align="center">
@@ -41,7 +43,7 @@ Figure 2 clearly shows that tehre is a difference in gene expression when the or
 
 #### 2.2 Top Differentially Expressed Genes
 
-To identify the primary genes of this stress response, Figure 3 below shows the top 20 genes that have the highest statistical signficance (p-value) of being differently expressed. The figure shows a clear contrast in expression profiles between the Heat and Control conditions for these specific targets. 
+To identify the primary genes of this stress response, Figure 3 below shows the top 20 genes that have the highest statistical signficance (p-value) of being differently expressed. The figure shows a clear contrast in expression profiles between the Heat and Control conditions for these specific targets. The differential expression results were sorted based on the adjusted p-value (padj) in ascending order. This approach prioritizes genes with the strongest statistical support for differential expression. By focusing on adjusted p-values rather than fold change alone, the analysis emphasizes reliability and reduces the risk of false positives due to multiple testing.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/DESeq/DESeq2_Heatmap.png" width="50%" title="Top 20 Genes Heatmap">
@@ -49,7 +51,9 @@ To identify the primary genes of this stress response, Figure 3 below shows the 
   <em><b>Figure 3:</b> Heatmap of the top 20 most significantly differentially expressed genes.</em>
 </p>
 
+Statistical power could be improved in several ways. One important step would be to retain and combine transcript isoforms rather than removing them. Summing counts across isoforms increases the total read counts per gene, which improves the confidence of differential expression estimates.
 
+Additionally, filtering out genes with zero or very low counts before analysis would reduce noise and improve the effectiveness of multiple testing correction. This allows the analysis to focus on genes with sufficient signal, leading to more robust and reliable results.
 
 
 
