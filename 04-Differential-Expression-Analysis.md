@@ -13,14 +13,15 @@ A proportion of reads were not assigned to genes, primarily due to:
 
 Full results can be seen in code repository. No reads were discarded due to low mapping quality, duplication, or fragment issues, suggesting overall high-quality alignments.
 
+The relatively high assignment rate (~65–69%) indicates that the majority of mapped reads overlap annotated gene regions, supporting the quality of both the RNA-seq data and the BRAKER3 annotation. The consistency across biological replicates further suggests reliable and reproducible quantification. The presence of multi-mapping reads is expected, particularly in repetitive regions or gene families with similar sequences. These reads are excluded from counting to avoid inflating expression estimates. Similarly, reads assigned to “no features” likely represent transcription from unannotated regions or incomplete gene models, which is expected given that the analysis is limited to a single chromosome and relies on predicted annotations. Overall, the results demonstrate that the dataset is suitable for downstream differential expression analysis. However, some genes may still be underrepresented due to incomplete annotation or low expression levels under the sampled conditions.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/DESeq/Histogram_Read_Counts_LightBlue.png" width="70%" title="Read Count Histogram">
   <br>
-  <em><b>Figure 1: Read count distribution per gene.</b> Log10-scaled distribution of total gene counts across all Control and Heat samples, both including (left) and excluding (right) zero-count genes. The dashed line marks the 10-count filtering threshold.</em>
+  <em><b>Figure 1: Read count distribution per gene.</b> Log10-scaled distribution of total gene counts across all Control and Heat samples, both including (left) and excluding (right) zero-count genes. The dashed line marks a 10-count threshold.</em>
 </p>
 
-
-The relatively high assignment rate (~65–69%) indicates that the majority of mapped reads overlap annotated gene regions, supporting the quality of both the RNA-seq data and the BRAKER3 annotation. The consistency across biological replicates further suggests reliable and reproducible quantification. The presence of multi-mapping reads is expected, particularly in repetitive regions or gene families with similar sequences. These reads are excluded from counting to avoid inflating expression estimates. Similarly, reads assigned to “no features” likely represent transcription from unannotated regions or incomplete gene models, which is expected given that the analysis is limited to a single chromosome and relies on predicted annotations. Overall, the results demonstrate that the dataset is suitable for downstream differential expression analysis. However, some genes may still be underrepresented due to incomplete annotation or low expression levels under the sampled conditions.
+Figure 1 shows that a large majority of the genes have zero counts (left). After removing zero-count genes (right), the distribution becomes more spread out, showing a typical expression pattern with many moderately expressed genes and fewer highly expressed ones. A common threshold to consider a gene as expressed is around 10 total counts, as indicated in the plot. Genes below this threshold are often considered lowly expressed or background noise, while genes above this level are more reliably detected and suitable for further analysis.
 
 ### 2. DEseq
 
