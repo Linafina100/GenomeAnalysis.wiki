@@ -37,3 +37,9 @@ These results confirm very high read quality and minimal data loss during trimmi
 27/04-26: Wrote script for feature count. Redid last 2 samples of individual star because time ran out, simply changed samples in the same script.
 
 3/05-26: Tried running featurecount but uppmax is down. Prepared R-script for Dseq. Looked at fastqc for whole genome, looked fine no need to trim. Did fastqc script for HiC data. Prepared script for getorganelle.
+
+4/05: Ran featurecounts, dseq. Wrote method parts on wiki.
+
+5/05-26: Worked with annotation names for visulaisation of results this meant processing data in excel and writing R-script to show results.
+
+6/05-26: Wrote result and discussion on differential expression. Answered grade 4 questions. 
