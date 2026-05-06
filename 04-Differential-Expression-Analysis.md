@@ -33,7 +33,7 @@ Figure 1 clearly shows that tehre is a difference in gene expression when the or
 
 #### 2.2 Top Differentially Expressed Genes
 
-To identify the primary drivers of this stress response, we analyzed the top 20 most significantly differentially expressed genes. Figure 2 illustrates the stark contrast in expression profiles between the Heat and Control conditions for these specific targets.
+To identify the primary genes of this stress response, Figure 2 below shows the top 20 genes that have the highest statistical signficance (p-value) of being differently expressed. The figure shows a clear contrast in expression profiles between the Heat and Control conditions for these specific targets. 
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/DESeq/DESeq2_Heatmap.png" width="50%" title="Top 20 Genes Heatmap">
