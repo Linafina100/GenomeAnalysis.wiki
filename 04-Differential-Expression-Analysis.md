@@ -41,6 +41,10 @@ Figure 2 clearly shows that tehre is a difference in gene expression when the or
   <em><b>Figure 2:</b> <b>(a)</b> PCA plot showing difference in expression between conditions. <b>(b)</b> Volcano plot highlighting significantly up-regulated (red) and down-regulated (blue) genes.</em>
 </p>
 
+As can be seen in Figure 2, some of the most statistically significant differentially expressed genes do not have a clear hit in the annotation database. Some are assigned to known protein families, marked as [PFAM], while others remain uncharacterized and are labeled as hypothetical proteins [hypo]. Among the upregulated genes, several belong to conserved protein domains such as RVT_1 and RVT_2, which are associated with reverse transcriptase activity, as well as Zinc finger-like domain FYVE and HSA (Helicase-SANT-associated) domain, a conserved region involved in protein-protein or protein-DNA interactions. This can indicate these genes potential roles in stress response although full functional annotation is lacking.
+
+On the downregulated side, genes have a lower statistical significance. The annotated genes are involved in mitochondrial function and cellular metabolism. Overall, the results highlight that a significant proportion of the most responsive genes under heat treatment are either poorly annotated or only partially characterized, suggesting that important stress-related functions may still be unknown in this organism.
+
 #### 2.2 Top Differentially Expressed Genes
 
 To identify the primary genes of this stress response, Figure 3 below shows the top 20 genes that have the highest statistical signficance (p-value) of being differently expressed. The figure shows a clear contrast in expression profiles between the Heat and Control conditions for these specific targets. The differential expression results were sorted based on the adjusted p-value (padj) in ascending order. This approach prioritizes genes with the strongest statistical support for differential expression. By focusing on adjusted p-values rather than fold change alone, the analysis emphasizes reliability and reduces the risk of false positives due to multiple testing.
