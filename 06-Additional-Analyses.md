@@ -35,5 +35,8 @@ The quality of the scaffold was analysed through QUAST and results can be seen i
 The improved assembly statistics demonstrate that Hi-C data successfully linked fragmented contigs into larger scaffold structures. The large increase in N50 and reduction in contig number suggest improved long-range assembly continuity and chromosome-scale organization. The small number of introduced N’s is expected during scaffolding, as gaps are inserted where contigs can be linked by Hi-C interactions but the exact intervening sequence is unknown. Despite these gaps, the scaffolded assembly is likely a more accurate representation of the chromosome structure than the fragmented assembly alone.
 
 <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/QUAST/HiC.png" width="800">
-Figure 1. Plot of the cumulative length of the contigs in the Hi-C assembly vs Polished sequence assembly.
+
+Figure 1. Plot of the cumulative length of the contigs in the Hi-C assembly vs Polished sequence assembly. 
+
+The cumulative length plot in Figure 1 shows again a clear difference in contiguity between the polished and Hi-C scaffolded assemblies. The Hi-C scaffolded assembly reaches the total genome length with fewer and larger sequences, visible as the steeper initial increase in the curve. In contrast, the polished assembly consists of more fragmented contigs, requiring a larger number of sequences to reach the same cumulative genome size. This confirms that Hi-C scaffolding successfully improved long-range assembly continuity.
 
