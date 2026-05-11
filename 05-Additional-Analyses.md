@@ -41,8 +41,10 @@ Figure 1. Plot of the cumulative length of the contigs in the Hi-C assembly vs P
 The cumulative length plot in Figure 1 shows again a clear difference in contiguity between the polished and Hi-C scaffolded assemblies. The Hi-C scaffolded assembly reaches the total genome length with fewer and larger sequences, visible as the steeper initial increase in the curve. In contrast, the polished assembly consists of more fragmented contigs, requiring a larger number of sequences to reach the same cumulative genome size. This confirms that Hi-C scaffolding successfully improved long-range assembly continuity.
 
 ## Chloroplast
-Ran FastQC on raw whole-genome reads prior to chloroplast assembly. Because Phred scores remained >34 and adapter content was 0%, I bypassed the Trimmomatic step to conserve project compute hours
+Before the chloroplast was assembled, the quality of the whole genome Illumina reads were checked with FastQC. Because Phred scores remained >34 and adapter content was 0%, reads were not trimmed to save computational hours. Assembly of the chloroplast genome was performed using GetOrganelle. Paired-end Illumina whole genome sequencing reads were used as input for the assembly. The chloroplast genome was specifically targeted using the -F embplant_pt option, which is adapted for embryophyte plastid genomes.
+
+GetOrganelle assembled the chloroplast genome through an iterative graph based approach using multiple k-mer sizes (21, 45, 65, 85, and 105). A maximum extension round value of 15 (-R 15) was used to improve assembly completeness. The resulting assembly graph and output sequences were written to the chloroplast assembly output directory for downstream analysis and visualization.
 
 <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/ChloroplastPlot.jpg" width="600">
-
+Figure 2. 
 
