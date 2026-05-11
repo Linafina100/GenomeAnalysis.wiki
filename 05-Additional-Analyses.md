@@ -43,3 +43,6 @@ The cumulative length plot in Figure 1 shows again a clear difference in contigu
 ## Chloroplast
 Ran FastQC on raw whole-genome reads prior to chloroplast assembly. Because Phred scores remained >34 and adapter content was 0%, I bypassed the Trimmomatic step to conserve project compute hours
 
+<img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/ChloroplastPlot.jpg" width="600">
+
+
