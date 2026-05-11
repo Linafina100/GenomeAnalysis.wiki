@@ -41,6 +41,7 @@ Figure 1. Plot of the cumulative length of the contigs in the Hi-C assembly vs P
 The cumulative length plot in Figure 1 shows again a clear difference in contiguity between the polished and Hi-C scaffolded assemblies. The Hi-C scaffolded assembly reaches the total genome length with fewer and larger sequences, visible as the steeper initial increase in the curve. In contrast, the polished assembly consists of more fragmented contigs, requiring a larger number of sequences to reach the same cumulative genome size. This confirms that Hi-C scaffolding successfully improved long-range assembly continuity.
 
 <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/extra_analyses/HiCJuiceBoxPlot.png" width="600">
+
 Figure 2. Hi-C contact map of the scaffolded chromosome 3
 
 The map in Figure 2 was generated using Juicer Tools and visualized in Juicebox. The x and y axes represent the genomic coordinates of the ~17.2 Mbp scaffolded assembly. The color intensity reflects the frequency of physical interactions between different genomic loci.
@@ -56,6 +57,7 @@ Before the chloroplast was assembled, the quality of the whole genome Illumina r
 GetOrganelle assembled the chloroplast genome through an iterative graph based approach using multiple k-mer sizes (21, 45, 65, 85, and 105). Smaller k-mers, such as 21, are better at detecting overlaps in low coverage or error-prone regions, while larger k-mers, such as 85 and 105, help resolve repetitive regions and produce more accurate and continuous assemblies. By combining several k-mer sizes, the assembler can improve both assembly completeness and contiguity. A maximum extension round value of 15 (-R 15) was used to improve assembly completeness. Increasing this value allows GetOrganelle to iteratively extend and refine the assembly graph more thoroughly, which can improve the recovery of complete circular chloroplast genomes, especially in regions with uneven coverage or complex repeatsThe resulting assembly graph and output sequences were written to the chloroplast assembly output directory for downstream analysis and visualization.
 
 <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/extra_analyses/ChloroplastPlot.jpg" width="600">
+
 Figure 3. Circular map of the assembled Niphotrichum japonicum chloroplast genome.
 
 The structural and functional annotation in Figure 3 was performed using GeSeq and visualized with OGDRAW. Genes drawn on the outside of the main circle are transcribed in the clockwise direction, while genes on the inside are transcribed counter-clockwise. The functional categories of the genes are color-coded according to the legend. The inner gray ring represents the local GC content across the genome.
