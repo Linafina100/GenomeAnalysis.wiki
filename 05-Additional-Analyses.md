@@ -40,3 +40,6 @@ Figure 1. Plot of the cumulative length of the contigs in the Hi-C assembly vs P
 
 The cumulative length plot in Figure 1 shows again a clear difference in contiguity between the polished and Hi-C scaffolded assemblies. The Hi-C scaffolded assembly reaches the total genome length with fewer and larger sequences, visible as the steeper initial increase in the curve. In contrast, the polished assembly consists of more fragmented contigs, requiring a larger number of sequences to reach the same cumulative genome size. This confirms that Hi-C scaffolding successfully improved long-range assembly continuity.
 
+## Chloroplast
+Ran FastQC on raw whole-genome reads prior to chloroplast assembly. Because Phred scores remained >34 and adapter content was 0%, I bypassed the Trimmomatic step to conserve project compute hours
+
