@@ -68,7 +68,7 @@ The de novo assembly of the chloroplast genome using GetOrganelle resulted in a 
 To compare gene density of the chloroplast and chromosome 3 assembly, following commands were run in the terminal on GESeq out put for chloroplast assembly and braker3 chromosome 3 assembly. Gene density was then calculated by dividing on assembly size. 
 
 | Assembly | Command Used | Assembly Size (bp) | Gene/CDS Count |  Density (genes/Mb) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
+| :--- | :--- | :--- | :--- | :--- |
 | **Chromosome 3** | `awk '$3 == "gene"' braker.gtf &#124; wc -l` | 17,208,405 | 3,296 | 191.5 |
 | **Chloroplast** | `awk '$3 == "CDS"' GeSeq.gff3 &#124; wc -l` | 123,717 | 174 | 1,406.4 |
 
