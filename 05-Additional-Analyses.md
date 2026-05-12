@@ -65,11 +65,13 @@ The structural and functional annotation in Figure 3 was performed using GeSeq a
 
 The de novo assembly of the chloroplast genome using GetOrganelle resulted in a single, complete circular sequence with a total length of 123,717 bp. Visual mapping and annotation of the sequence confirmed the successful resolution of the classic quadripartite structure characteristic of land plant plastids. This highly conserved structure is visible as a Large Single Copy (LSC) region and a Small Single Copy (SSC) region, distinctly separated by two identical Inverted Repeat regions (IRA and IRB). The annotation successfully identified and localized the expected core functional elements, including dense clusters of photosynthetic machinery (Photosystem I and II, cytochrome b/f complex), ATP synthase components, and critical structural RNAs (rRNAs and tRNAs) properly duplicated within the inverted repeats. The completeness of the gene annotations and the contiguous structural profile confirm a high-quality reconstruction of the organelle genome.
 
-To compare gene density of the chloroplast and chromosome 3 assembly, following commands were run in the terminal on GESeq out put for chloroplast assembly and braker3 chromosome 3 assembly. Gene density was then calculated by dividing on assembly size. 
+To compare gene density of the chloroplast and chromosome 3 assembly, following commands were run in the terminal on GESeq out put for chloroplast assembly and braker3 chromosome 3 assembly. Gene density was then calculated by dividing on assembly size. Commands and results can be seen in Table 2.
 
+Table 2. Commands and results of comparing gene density between chromosome 3 and chloroplast assembly.
 | Assembly | Command Used | Assembly Size (bp) | Gene/CDS Count |  Density (genes/Mb) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Chromosome 3** | `awk '$3 == "gene"' braker.gtf &#124; wc -l` | 17,208,405 | 3,296 | 191.5 |
 | **Chloroplast** | `awk '$3 == "CDS"' GeSeq.gff3 &#124; wc -l` | 123,717 | 174 | 1,406.4 |
 
+The gene density differs significantly between the two assemblies. The chloroplast genome assembly is highly compact, containing 1,406 genes per Megabase (Mb). In contrast, the chromosome assembly is sparsely populated, containing only 191.5 genes per Mb. This means the chloroplast has more than 7 times the gene density of the nuclear chromosome. This massive difference can be explained by the endosymbiotic theory where chloroplasts originated from bacteria that became incorporated into eukaryotic cells. As a result, chloroplast genomes have retained a compact, bacteria-like circular organization with short intergenic regions and relatively little non-coding DNA, whereas nuclear genomes contain large amounts of repetitive and non-coding sequences.
 
