@@ -42,4 +42,10 @@ These results confirm very high read quality and minimal data loss during trimmi
 
 5/05-26: Worked with annotation names for visulaisation of results this meant processing data in excel and writing R-script to show results.
 
-6/05-26: Wrote result and discussion on differential expression. Answered grade 4 questions. 
+6/05-26: Wrote result and discussion on differential expression. Answered grade 4 questions. Did script for histogram on read counts and ran. Did scaffolding script and ran.
+
+7/05-26: Ran QUAST on scaffold. Ran chloroplast assembly. Wrote methods on wiki.
+
+11/05-26: Tried to get hic file from YaHS scaffold locally, did not succes because of file renaming. Did slurm script with wget to get needed juicer software for this conversion to use Juicebox HiC contact mapper. 
+
+12/05-26: Got heatmap and analyzed in wiki. Did GeSeq for chlorosome assembly to get plot and fasta file. This was then compared to a reference chloroplast genome Schistidium from blast with MUMmer dot-plot to look at structural rearrangements. Gene density was also calculated. Methods, analysis, and grade 5 questions answered in wiki.
