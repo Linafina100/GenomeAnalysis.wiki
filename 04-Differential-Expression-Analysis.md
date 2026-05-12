@@ -47,7 +47,7 @@ On the downregulated side, genes have a lower statistical significance. The anno
 
 #### 2.2 Top Differentially Expressed Genes
 
-To identify the primary genes of this stress response, Figure 3 below shows the top 20 genes that have the highest statistical signficance (p-value) of being differently expressed. The figure shows a clear contrast in expression profiles between the Heat and Control conditions for these specific targets. The differential expression results were sorted based on the adjusted p-value (padj) in ascending order. This approach prioritizes genes with the strongest statistical support for differential expression. By focusing on adjusted p-values rather than fold change alone, the analysis emphasizes reliability and reduces the risk of false positives due to multiple testing.
+To identify the primary genes of this stress response, Figure 3 below shows the top 20 genes that have the highest statistical signficance (p-value) of being differently expressed. The figure shows a clear contrast in expression profiles between the Heat and Control conditions for these specific targets. The differential expression results were sorted based on the adjusted p-value (padj) in ascending order. This approach prioritizes genes with the strongest statistical support for differential expression. By focusing on adjusted p-values rather than fold change alone, the analysis emphasizes reliability and reduces the risk of false positives due to multiple testing. Specifically, DESeq2 uses the Benjamini-Hochberg (BH) procedure to calculate these adjusted p-values. Because we are testing thousands of genes simultaneously across the chromosome, using a standard raw p-value (e.g. p < 0.05) would result in a massive number of false positive genes being identified purely by random chance. The BH method corrects this by controlling the False Discovery Rate (FDR). This ensures that within our final list of significantly expressed genes, the expected proportion of false discoveries remains strictly controlled, allowing for high-confidence identification of the true heat stress response.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Linafina100/GenomeAnalysis/main/figures/DESeq/DESeq2_Heatmap.png" width="50%" title="Top 20 Genes Heatmap">
@@ -65,6 +65,4 @@ Second, the visualization strategy differs. In this analysis, the focus was on t
 
 Finally, differences in data processing may also contribute. In this analysis, alternative transcript isoforms were filtered out prior to differential expression analysis. This reduces the total read counts per gene and can affect statistical power, leading to differences compared to analyses where isoforms are kept or aggregated at the gene level.
 
-
-GÖR TABELL MED RESULTAT
 
