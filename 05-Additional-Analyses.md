@@ -40,9 +40,7 @@ Figure 1. Plot of the cumulative length of the contigs in the Hi-C assembly vs P
 
 The cumulative length plot in Figure 1 shows again a clear difference in contiguity between the polished and Hi-C scaffolded assemblies. The Hi-C scaffolded assembly reaches the total genome length with fewer and larger sequences, visible as the steeper initial increase in the curve. In contrast, the polished assembly consists of more fragmented contigs, requiring a larger number of sequences to reach the same cumulative genome size. This confirms that Hi-C scaffolding successfully improved long-range assembly continuity.
 
-To visually validate the quality of the chromosome scaffolding, a Hi-C contact map was generated. Hi-C data are produced by sequencing pairs of DNA fragments that were physically ligated in close spatial proximity inside the nucleus. After alignment of these paired end reads to the draft assembly, artefacts such as PCR duplicates and invalid ligation products are filtered out to reduce bias. The resulting contact matrix represents the frequency with which pairs of chromosome interact in three dimensional space.
-
-This interaction matrix provides a view of chromatin organization and is particularly useful for validating genome assemblies. In this study, the Hi C data were used to evaluate the scaffolding produced by YaHS, which leverages long range interaction patterns to order and orient contigs into chromosome scale assemblies.
+To visually validate the quality of the chromosome scaffolding, a Hi-C contact map was generated. Hi-C data are produced by sequencing pairs of DNA fragments that were physically close to each other in the nucleus. After alignment of these paired end reads to the draft assembly, artefacts such as PCR duplicates and invalid ligation products are filtered out to reduce bias. The resulting contact matrix represents the frequency with which pairs of chromosome interact in three dimensional space. 
 
 <img src="https://github.com/Linafina100/GenomeAnalysis/blob/main/figures/extra_analyses/HiCJuiceBoxPlot.png" width="600">
 
