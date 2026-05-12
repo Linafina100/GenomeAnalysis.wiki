@@ -50,6 +50,7 @@ To visually validate the structural integrity of the final scaffolded sequence, 
 
 Furthermore, the map exhibits distinct off-diagonal interaction signals, including subtle checkerboard patterns and localized interaction peaks (visible as darker red dots away from the diagonal). These features are indicative of genuine 3D spatial organization, such as Topologically Associating Domains (TADs) and chromatin loops. The presence of these biological interaction signatures further supports the accuracy of the scaffolding and provides a foundation for future analyses regarding how the 3D spatial relationship of the genome may affect stress responses.
 
+KOLLA IGEN PÅ GRAF OCH SKRIV
 
 ## Chloroplast
 Before the chloroplast was assembled, the quality of the whole genome Illumina reads were checked with FastQC. Because Phred scores remained >34 and adapter content was 0%, reads were not trimmed to save computational hours. Assembly of the chloroplast genome was performed using GetOrganelle. Paired-end Illumina whole genome sequencing reads were used as input for the assembly. The chloroplast genome was specifically targeted using the -F embplant_pt option, which is adapted for embryophyte plastid genomes.
@@ -63,3 +64,12 @@ Figure 3. Circular map of the assembled Niphotrichum japonicum chloroplast genom
 The structural and functional annotation in Figure 3 was performed using GeSeq and visualized with OGDRAW. Genes drawn on the outside of the main circle are transcribed in the clockwise direction, while genes on the inside are transcribed counter-clockwise. The functional categories of the genes are color-coded according to the legend. The inner gray ring represents the local GC content across the genome.
 
 The de novo assembly of the chloroplast genome using GetOrganelle resulted in a single, complete circular sequence with a total length of 123,717 bp. Visual mapping and annotation of the sequence confirmed the successful resolution of the classic quadripartite structure characteristic of land plant plastids. This highly conserved structure is visible as a Large Single Copy (LSC) region and a Small Single Copy (SSC) region, distinctly separated by two identical Inverted Repeat regions (IRA and IRB). The annotation successfully identified and localized the expected core functional elements, including dense clusters of photosynthetic machinery (Photosystem I and II, cytochrome b/f complex), ATP synthase components, and critical structural RNAs (rRNAs and tRNAs) properly duplicated within the inverted repeats. The completeness of the gene annotations and the contiguous structural profile confirm a high-quality reconstruction of the organelle genome.
+
+To compare gene density of the chloroplast and chromosome 3 assembly, following commands were run in the terminal on GESeq out put for chloroplast assembly and braker3 chromosome 3 assembly. Gene density was then calculated by dividing on assembly size. 
+
+| Assembly | Command Used | Assembly Size (bp) | Gene/CDS Count |  Density (genes/Mb) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Chromosome 3** | `awk '$3 == "gene"' braker.gtf &#124; wc -l` | 17,208,405 | 3,296 | 191.5 |
+| **Chloroplast** | `awk '$3 == "CDS"' GeSeq.gff3 &#124; wc -l` | 123,717 | 174 | 1,406.4 |
+
+
