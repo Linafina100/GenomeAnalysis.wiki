@@ -64,10 +64,17 @@ Table 2. Summary of predicted gene models.
 
 | Feature | Count |
 | :--- | :--- |
-| Genes | 3296 |
-| Transcripts | 3792 |
+| **CDS** | 22,056 |
+| **exon** | 22,056 |
+| **gene** | 3,296 |
+| **intron** | 18,274 |
+| **start_codon** | 3,782 |
+| **stop_codon** | 3,781 |
+| **transcript** | 3,792 |
 
-A total of 3296 genes and 3792 transcripts were predicted on chromosome 3. The higher number of transcripts compared to genes indicates alternative splicing, where one gene can produce multiple transcript variants, which is expected in eukaryotes. Compared to the authors, fewer features were detected in this analysis. This is mainly because only chromosome 3 was analyzed here, while the authors annotated the entire genome, which naturally results in a much higher number of predicted genes and transcripts. The relatively low RNA-seq mapping rate is expected since reads from the whole genome were aligned to a single chromosome. This does not indicate poor data quality, however, gene prediction may still be limited by expression levels, as genes that are not expressed under the sampled conditions may lack RNA-seq support and could be missed or incompletely predicted.
+A total of 3296 genes and 3792 transcripts were predicted on chromosome 3. Additionally, the structural annotation pipeline identified 22,056 exons and corresponding coding sequences (CDS), along with 18,274 introns and approximately 3,780 start and stop codons. The higher number of transcripts compared to genes indicates alternative splicing, where one gene can produce multiple transcript variants, which is expected in eukaryotes. Compared to the authors, fewer features were detected in this analysis. For instance, Zhou et al. (2023) reported a total of 26,898 protein-coding genes across their assembly. This massive numerical difference is mainly because only chromosome 3 was analyzed here, while the authors annotated the whole genome, which naturally results in higher numbers. Given that the N. japonicum genome consists of 14 chromosomes, finding roughly 12% of the total published genes is reasonable.
+
+The relatively low RNA-seq mapping rate is expected since reads from the whole genome were aligned to a single chromosome. This does not indicate poor data quality, however, gene prediction may still be limited by expression levels, as genes that are not expressed under the sampled conditions may lack RNA-seq support and could be missed or incompletely predicted. Additionally, the authors used a combination of broad homology-based evidence (using multiple plant databases) alongside their transcriptome data, whereas this study relied entirely on provided RNA-seq reads, which limits the detection of silent genes.
 
 ### 4. Functional Annotation
 
@@ -75,12 +82,12 @@ Functional annotation of predicted protein sequences was performed using eggNOG-
 
 Table 3. Summary of Functional Annotation (eggNOG-mapper).
 
-| Feature | Count |
-| :--- | :--- |
-| Total Transcripts Input | 3792 |
-| Transcripts with Functional Hits | 2025 |
-| Transcripts with GO Terms | 899 |
-| Transcripts with Descriptions | 1861 |
+| Feature | Count | Percentage
+| :--- | :--- | :--- |
+| Total Transcripts Input | 3792 | 100 % |
+| Transcripts with Functional Hits | 2025 | 53.4 % |
+| Transcripts with GO Terms | 899 | 49.1 % |
+| Transcripts with Descriptions | 1861 | 23.7 % |
 
 The quality of the obtained functional annotation can be evaluated by examining the proportion of transcripts that successfully received functional assignments. Out of 3792 transcripts, 53.4% (2025) received functional hits, and nearly half received specific descriptions. This represents a solid annotation rate for a non-model plant species, indicating that the eggNOG database contained sufficient orthology data to classify the majority of the predicted proteins.
 
