@@ -8,48 +8,28 @@ In this part, RepeatMasker was used to screen the polished Chromosome 3 assembly
 **Results:**
 * **Total length processed:** 17,208,405 bp
 * **Bases masked:** 193,709 bp (1.13%)
-* **Repeat Types:** 100% of the masked regions were identified as Simple repeats (1.13%). No complex interspersed repeats (0.00%) were identified.
+* **Repeat Types:** 100% of the masked regions were identified as Simple repeats. No complex interspersed repeats (0.00%) were identified.
 
-**Interpretation:** The masking of only 1.13% of the genome, consisting entirely of simple repeats, is a direct consequence of using the generalized embryophyta database rather than a de novo library masker. Because the moss Niphotrichum japonicum is evolutionarily distant from the predominantly angiosperm genomes that make up the standard database, its specific transposable elements were probably not masked. However, the simple repeats have been successfully soft-masked, and the genome is prepared for structural annotation.
+The masking of only 1.13% of the genome, consisting entirely of simple repeats, is a direct consequence of using the generalized embryophyta database rather than a de novo library masker. Because the moss Niphotrichum japonicum is evolutionarily distant from the predominantly angiosperm genomes that make up the standard database, its specific transposable elements were probably not masked. However, the simple repeats have been successfully soft-masked, and the genome is prepared for structural annotation.
 
 ### 2. Mapping
 
-RNA-seq reads were aligned to the repeat-masked chromosome 3 assembly to provide transcriptional evidence for gene prediction with BRAKER3. Read alignment was performed using STAR. First, a genome index was generated from the repeat-masked assembly. This indexing step enables efficient alignment by organizing the genome into searchable data structures. Paired-end RNA-seq reads from both control and heat-treated samples (six samples in total) were then mapped to the indexed genome. The input reads were provided in compressed FASTQ format and decompressed on-the-fly using zcat. The output was generated as a coordinate-sorted BAM file using the --outSAMtype BAM SortedByCoordinate option. The resulting alignment file (mapped_RNA_Aligned.sortedByCoord.out.bam) contains splice-aware mappings of RNA-seq reads and was used as input evidence for downstream gene prediction.
+RNA-seq reads were aligned to the repeat-masked chromosome 3 assembly to provide transcriptional evidence for gene prediction with BRAKER3. Read alignment was performed using STAR. First, a genome index was generated from the repeat-masked assembly. This indexing step enables efficient alignment by organizing the genome into searchable data structures. Paired-end RNA-seq reads from both control and heat-treated samples (six samples in total) were then mapped to the indexed genome. The input reads were provided in compressed FASTQ format and decompressed using zcat. The output was generated as a coordinate-sorted BAM file using the --outSAMtype BAM SortedByCoordinate option. The resulting alignment file (mapped_RNA_Aligned.sortedByCoord.out.bam) contains sorted splice-aware mappings of RNA-seq reads. This bam-file was used as input evidence for gene prediction.
 
 Table 1. Summary of RNA-seq mapping to the chromosome 3 assembly.
 
 | Metric | Value |
 | :--- | :--- |
-| **Number of input reads** | 132702385 |
-| **Average input read length** | 300 |
-| **Uniquely mapped reads number** | 10577067 |
+| **Number of input reads** | 132,702,385 |
+| **Uniquely mapped reads number** | 10,577,067 |
 | **Uniquely mapped reads %** | 7.97% |
-| **Average mapped length** | 297.88 |
-| **Number of splices: Total** | 6977343 |
-| **Number of splices: Annotated (sjdb)** | 0 |
-| **Number of splices: GT/AG** | 6909035 |
-| **Number of splices: GC/AG** | 42368 |
-| **Number of splices: AT/AC** | 4946 |
-| **Number of splices: Non-canonical** | 20994 |
+| **Number of splices: Total** | 6,977,343 |
+| **Number of splices: GT/AG** | 6,909,035 |
 | **Mismatch rate per base, %** | 0.32% |
-| **Deletion rate per base** | 0.01% |
-| **Deletion average length** | 1.53 |
-| **Insertion rate per base** | 0.01% |
-| **Insertion average length** | 1.62 |
-| **Number of reads mapped to multiple loci** | 899126 |
-| **% of reads mapped to multiple loci** | 0.68% |
-| **Number of reads mapped to too many loci** | 24146 |
-| **% of reads mapped to too many loci** | 0.02% |
-| **Number of reads unmapped: too many mismatches** | 0 |
-| **% of reads unmapped: too many mismatches** | 0.00% |
-| **Number of reads unmapped: too short** | 121163750 |
+| **Number of reads unmapped: too short** | 121,163,750 |
 | **% of reads unmapped: too short** | 91.30% |
-| **Number of reads unmapped: other** | 38296 |
-| **% of reads unmapped: other** | 0.03% |
-| **Number of chimeric reads** | 0 |
-| **% of chimeric reads** | 0.00% |
 
-Only 7.97% of reads mapped uniquely, which is expected since RNA-seq data from the whole genome was aligned to chromosome 3 only. Most reads (91.30%) were classified as unmapped by STAR, reflecting lack of matching regions rather than poor quality. The mapped reads show high quality, with a low mismatch rate (0.32%) and predominantly canonical splice junctions (GT/AG), supporting biologically meaningful alignments. The large number of detected splice sites provides useful evidence for gene structure prediction with BRAKER3. Overall, despite the low mapping rate, the alignment quality is high and suitable for annotation.
+Only 7.97% of reads mapped uniquely, which is expected since RNA-seq data from the whole genome was aligned to chromosome 3 only. Most reads (91.30%) were classified as unmapped by STAR, reflecting lack of matching regions rather than poor quality. The mapped reads show high quality, with a low mismatch rate (0.32%) and mostly standard splice junctions (GT/AG), supporting biologically meaningful alignments. The large number of detected splice sites provides useful evidence for gene structure prediction with BRAKER3. Overall, despite the low mapping rate, the alignment quality is high and well suited for annotation.
 
 To inspect the quality of the alignments and the relationship between read coverage and gene structure, the CRAM files and BRAKER annotation (GTF) were loaded into the Integrative Genomics Viewer (IGV). 
 
@@ -70,28 +50,30 @@ To inspect the quality of the alignments and the relationship between read cover
   </tr>
 </table> 
 
+Figure 1. IGV visualization of RNA-seq alignments.
+
 In Figure 1, the read coverage across the genome is highly uneven. Since RNA-seq reads come from mature mRNA, they map to coding regions (exons) of the chromosome 3 sequence, which are shown as blue blocks in the annotation track. As a result, intergenic regions display little to no coverage (Figure 1C), and intronic regions are largely absent due to splicing (Figure 1A–B). The varying heights of the coverage peaks across genes reflect differences in gene expression levels, where highly expressed genes show higher read depth. The curved lines between exons show splice junctions, meaning the introns have been removed from the RNA. These patterns are consistent across the different replicate tracks in the figure, where similar coverage profiles and splice junctions are observed. This indicates that no major differences are present between replicates and that the mapping results are reproducible.
 
 
 ### 3. Structural Annotation
-Structural annotation of the repeat-masked N. japonicum genome assembly was performed using the BRAKER3 pipeline via a Singularity container. Both transcriptomic and homologous protein data was integrated into the pipeline to ensure high accuracy. First, paired-end RNA-Seq reads from control and heat-treated samples were mapped to the masked genome to provide empirical evidence for splice sites. This mapping was performed using STAR, and the resulting alignments were coordinate-sorted and converted into a BAM file using SAMtools to optimize downstream processing. These transcriptomic reads were then used to automatically train GeneMark-ETP and AUGUSTUS. The script was executed with the --softmasking parameter to ensure repetitive elements were properly handled during gene prediction, and a unique species identifier (--species=lisa2) was defined to store to the AUGUSTUS training parameters.
+Structural annotation of the repeat-masked N. japonicum genome assembly was performed using the BRAKER3 pipeline via a Singularity container.  First, paired-end RNA-Seq reads from control and heat-treated samples were mapped to the masked genome as described above, to give empirical evidence for splice sites. These transcriptomic reads were then used to automatically train GeneMark-ETP and AUGUSTUS. The script was executed with the --softmasking parameter to ensure repetitive elements were properly handled during gene prediction, and a new, unique species identifier was defined to store to the AUGUSTUS training parameters.
 
 When using BRAKER3 with RNA-seq data only, the software predicts protein-coding genes, including features such as exons, introns, splice sites, start and stop codons, and complete gene structures. These predictions are guided by RNA-seq alignments, which provide evidence of transcription and exon–intron boundaries. Features that are directly supported by RNA-seq data, such as exon–intron boundaries and splice sites, are generally more reliable because they are based on actual transcription evidence. In contrast, predictions of full gene models, untranslated regions (UTRs), or lowly expressed genes may be less reliable, as they depend on coverage and expression levels in the RNA-seq data. Therefore, highly expressed genes with strong read support can be trusted more than genes with weak or no RNA evidence.
 
-**Table 2. Summary of predicted gene models.**
+Table 2. Summary of predicted gene models.
 
 | Feature | Count |
 | :--- | :--- |
 | Genes | 3296 |
 | Transcripts | 3792 |
 
-A total of 3296 genes and 3792 transcripts were predicted on chromosome 3. The higher number of transcripts compared to genes indicates alternative splicing, where one gene can produce multiple transcript variants, which is expected in eukaryotes. Compared to the authors, fewer features were detected in this analysis. This is mainly because only chromosome 3 was analyzed here, while the authors annotated the entire genome, which naturally results in a much higher number of predicted genes and transcripts. The relatively low RNA-seq mapping rate (~8%) is expected since reads from the whole genome were aligned to a single chromosome. Therefore, this does not indicate poor data quality. However, gene prediction may still be limited by expression levels, as genes that are not expressed under the sampled conditions may lack RNA-seq support and could be missed or incompletely predicted.
+A total of 3296 genes and 3792 transcripts were predicted on chromosome 3. The higher number of transcripts compared to genes indicates alternative splicing, where one gene can produce multiple transcript variants, which is expected in eukaryotes. Compared to the authors, fewer features were detected in this analysis. This is mainly because only chromosome 3 was analyzed here, while the authors annotated the entire genome, which naturally results in a much higher number of predicted genes and transcripts. The relatively low RNA-seq mapping rate is expected since reads from the whole genome were aligned to a single chromosome. This does not indicate poor data quality, however, gene prediction may still be limited by expression levels, as genes that are not expressed under the sampled conditions may lack RNA-seq support and could be missed or incompletely predicted.
 
 ### 4. Functional Annotation
 
-Functional annotation of predicted protein sequences was performed using eggNOG-mapper. The input consisted of protein sequences (braker.aa) generated from the structural annotation step with BRAKER3. The eggNOG database was used as a reference for orthology-based functional annotation. The tool assigns presumed functions to proteins based on sequence similarity to orthologous groups, to predict gene ontology (GO) terms, functional categories, and metabolic pathways. The command emapper.py was run with protein input type. The --data_dir parameter was specified to point to the locally installed eggNOG database on the system. This step provides functional insights into the predicted genes on chromosome 3 to interpret biological processes, including potential roles in heat stress response.
+Functional annotation of predicted protein sequences was performed using eggNOG-mapper. This annotation provides insights into the functions of the predicted genes on chromosome 3, including potential roles in heat stress response.The input consisted of protein sequences (braker.aa) generated from the structural annotation step with BRAKER3. The eggNOG database was used as a reference for orthology-based functional annotation. The tool assigns presumed functions to proteins based on sequence similarity to orthologous groups, to predict gene ontology (GO) terms, functional categories, and metabolic pathways. The command emapper.py was run with protein input type to directly annotate the predicted protein sequences generated in the previous step. The --data_dir parameter was specified to point to the locally installed eggNOG database on the system.
 
-**Table 3. Summary of Functional Annotation (eggNOG-mapper)**
+Table 3. Summary of Functional Annotation (eggNOG-mapper).
 
 | Feature | Count |
 | :--- | :--- |
